@@ -1,0 +1,9 @@
+время_UTC	операция	адрес	файл	результат	HTTP	байт	тип	sha256
+2026-11-29 04:57:29	get	https://web.archive.org/web/2024id_/http://docs.cntd.ru/document/499089021	.work/npa2/k1_w2024.html	ошибка: curl: (47) Maximum (50) redirects followed	302	0	text/plain; charset=utf-8	
+2026-11-29 04:57:34	get	https://web.archive.org/web/2022id_/https://docs.cntd.ru/document/499089021	.work/npa2/k1_w2022.html	ошибка: curl: (47) Maximum (50) redirects followed	302	0	text/plain; charset=utf-8	
+2026-11-29 04:57:38	get	https://web.archive.org/web/2019id_/http://docs.cntd.ru/document/499089021	.work/npa2/k1_w2019.html	ok	200	163402	text/html; charset=UTF-8	1b3ef143887ea23617ebe746c9a75adf0af5c9ecbdb9fcf8bec864a539694a4c
+2026-11-29 04:57:46	get	https://web.archive.org/web/2021/http://docs.cntd.ru/document/499089021	.work/npa2/k1_w2021r.html	ok	200	171445	text/html; charset=UTF-8	4afc2af5432419a06d115e78676f5fae024093cd3d71b0e4d86c69717e0bc6d4
+2026-11-29 04:57:47	get	http://web.archive.org/cdx/search/cdx?url=docs.cntd.ru/document/499089021&output=txt&limit=40	.work/npa2/k1_cdx.txt	ok	200	2846	text/plain	23b03d9fd7a17ce33865a157a9ba0803e1816c6c8e0b18ca5601966b1d242430
+2026-11-29 04:57:49	get	http://docs.pravo.ru/document/view/45138289/51341184	.work/npa2/k1_pravo_http.html	ошибка: curl: (7) Failed to connect to docs.pravo.ru port 80 after 747 ms: Could not connect to server	000	0		
+2026-11-29 04:57:52	get	https://web.archive.org/web/2024id_/http://docs.pravo.ru/document/view/45138289/51341184	.work/npa2/k1_pravo_w.html	ok	200	32975	text/html; charset=UTF-8	8b00675b6448048030a9206fb5f6968acbaf6a98c40445cd9e75db67bf51e7be
+2026-11-29 04:57:54	get	http://web.archive.org/cdx/search/cdx?url=docs.cntd.ru/document/499078196&output=txt&limit=60	.work/npa2/p1045_cdx.txt	ok	200	4603	text/plain	0c314829b1f3a3c90d077bdcc6fc72f9b6edba01751af0a020305c78d9c432a3

@@ -1,0 +1,2 @@
+время_UTC	операция	адрес	файл	результат	HTTP	байт	тип	sha256
+2026-11-30 13:43:59	sh	python3 .github/downloader/r70/cyold.py .github/downloader/r70/cy_q3.txt .work/r70/cy3_2022.tsv 2022 2022 12	.work/r70/cy3_2022.log	ok		67	text/plain	39ba7e7268724e5564d404d97ed66bd872775530280e292dcc820fa791f09e32

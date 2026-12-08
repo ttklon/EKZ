@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.work/venv/
+.work/corpus.sqlite
+.work/corpus.sqlite-*
+*.tmp

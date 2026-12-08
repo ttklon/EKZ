@@ -1,0 +1,14 @@
+время_UTC	операция	адрес	файл	результат	HTTP	байт	тип	sha256
+2026-11-30 10:00:14	web	https://web.archive.org/web/2022id_/http://docs.cntd.ru/document/499078939	.work/r70/npa/1040_cntd.pdf	ok	200	158241	application/pdf; web; Вопросы оценки деятельности территориальных органов Министерства внутренних дел Российской Федерации от 31 декабря 2013 - docs.cntd.ru; частей: 1; html sha256=410994fad7b55727a2a1db3c6894dc0b1fed0ac85b732a1f1d497314039d7e0c	eda76f0b34f699855607d394c721b94a9b9577889047a56510a2407eaad0da95
+2026-11-30 10:00:17	web	https://web.archive.org/web/2021id_/http://docs.cntd.ru/document/566085060	.work/r70/npa/683_cntd.pdf	ошибка: HTTP 404	404	0	text/html	
+2026-11-30 10:00:19	web	https://sudact.ru/law/prikaz-mvd-rossii-ot-01102020-n-683-ob-organizatsii/	.work/r70/npa/683_sudact.pdf	ошибка: HTTP 404	404	0	text/html; charset=utf-8	
+2026-11-30 10:00:20	web	https://legalacts.ru/doc/prikaz-mvd-rossii-ot-01102020-n-683-ob-organizatsii-planirovanija-v/	.work/r70/npa/683_legalacts.pdf	ошибка: HTTP 404	404	0	text/html; charset=utf-8	
+2026-11-30 10:00:22	web	https://rulaws.ru/acts/Prikaz-MVD-Rossii-ot-01.10.2020-N-683/	.work/r70/npa/683_rulaws.pdf	ошибка: HTTP 404	404	0	text/html; charset=utf-8	
+2026-11-30 10:00:25	web	https://web.archive.org/web/2024id_/https://dokipedia.ru/document/5479724	.work/r70/npa/683_arch.pdf	ошибка: HTTP 404	404	0	text/html	
+2026-11-30 10:00:29	web	https://web.archive.org/web/2022id_/https://base.garant.ru/74749404/	.work/r70/npa/683_garch.pdf	ошибка: текст на странице обрезан (доступна только часть документа)	200	0	text/html; charset=windows-1251	
+2026-11-30 10:00:31	web	https://bazanpa.ru/mvd-rossii-prikaz-n683-ot01102020-h4900754/	.work/r70/npa/683_bazanpa.pdf	ошибка: HTTP 404	404	0	text/html; charset=utf-8	
+2026-11-30 10:00:35	web	https://rulaws.ru/acts/Prikaz-MVD-Rossii-ot-21.08.2025-N-608/	.work/r70/npa/608_rulaws.pdf	ok	200	187160	application/pdf; web; Приказ МВД России от 21.08.2025 N 608; частей: 1; html sha256=e0745724d31406a0622ec7e5a30cbda8dd2c05cfe28edca187bdabffdd073768	0e9a76183d432e8f891b272314a54a10c1ac9de11aa69a46805eb3f21a4130c4
+2026-11-30 10:00:39	web	https://rulaws.ru/acts/Prikaz-MVD-Rossii-ot-30.08.2017-N-685/	.work/r70/npa/685_rulaws.pdf	ok	200	233926	application/pdf; web; Приказ МВД России от 30.08.2017 N 685; частей: 1; html sha256=f04fde89279ffc45313e469912a76cab3ceaf66aaa9f6347d21a57cd9a0bcdb4	f43c81cf4b32c7d0a50f73c97783af4a05da689cf6394462aabe91d472f1cd67
+2026-11-30 10:00:41	web	https://rulaws.ru/acts/Prikaz-MVD-Rossii-ot-31.12.2013-N-1040/	.work/r70/npa/1040_rulaws.pdf	ошибка: HTTP 404	404	0	text/html; charset=utf-8	
+2026-11-30 10:00:43	web	https://rulaws.ru/acts/Prikaz-MVD-Rossii-ot-03.02.2012-N-77/	.work/r70/npa/77_rulaws.pdf	ошибка: HTTP 404	404	0	text/html; charset=utf-8	
+2026-11-30 10:00:45	web	https://rulaws.ru/acts/Prikaz-MVD-Rossii-ot-29.12.2012-N-1157/	.work/r70/npa/1157_rulaws.pdf	ошибка: HTTP 404	404	0	text/html; charset=utf-8	

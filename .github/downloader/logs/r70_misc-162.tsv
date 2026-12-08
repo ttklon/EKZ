@@ -1,0 +1,9 @@
+время_UTC	операция	адрес	файл	результат	HTTP	байт	тип	sha256
+2026-11-30 09:18:03	get	https://auimvd.edu.kz/wp-content/uploads/2025/02/tyryshkin-v.v.-organizacziya-upravleniya-v-ovd.pdf	.work/r70/misc/m01.pdf	ошибка: HTTP 403	403	0	application/pdf	
+2026-11-30 09:18:06	get	http://lib.sibli.ru/elib/0059415.pdf	.work/r70/misc/m02.pdf	ok	200	1713957	application/pdf	1bb62bed211c18650f7cf86bc374c4ed7858e61547c8fcd0b99068bbf9555ead
+2026-11-30 09:18:10	get	https://dot.qpa.edu.kz/bible/files/147061004.pdf	.work/r70/misc/m03.pdf	ok	200	1005356	application/pdf	e9f9a039724ecb8b08c643479e364bed8a49a08f9084e2b6fb435515114cdad9
+2026-11-30 09:18:44	get	https://www.siberianlawreview.ru/jour/article/download/2026/1686	.work/r70/misc/m04.pdf	ошибка: curl: (28) Connection timed out after 15000 milliseconds curl: (28) Connection timed out after 15002 milliseconds	000	0		
+2026-11-30 09:18:49	get	https://oreluniver.ru/public/file/archive/mtitm_ZHURNAL_1-3(88)_merged.pdf	.work/r70/misc/m05.pdf	ok	200	3486267	application/pdf	4419c217e4b5d1e5debc9d98ba5cef90645d657e49ca9cee39138744dc1da089
+2026-11-30 09:19:12	get	https://www.tstu.ru/book/elib/pdf/2015/penchin-t.pdf	.work/r70/misc/m06.pdf	ok	200	2829028	application/pdf	fcdf191f0768b3de9202fdff6617709b1b84921f994c05b315b8dd239a6659c7
+2026-11-30 09:19:14	crawl	http://lib.sibli.ru/elib/	.work/r70/sibli.tsv	ошибка: каталог недоступен	200	0	каталогов: 1; строк: 1; ошибок: 1	
+2026-11-30 09:19:25	sh	python3 .github/downloader/r70/jr.py .work/r70/journals.tsv .work/r70/jrdbg	.work/r70/jr.log	ok		37	text/plain	1121f07bdddd7049bf30ca0febcf62b4b08de2ab75232e7a89487ce9bae6541d

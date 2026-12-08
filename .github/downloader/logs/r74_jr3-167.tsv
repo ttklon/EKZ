@@ -1,0 +1,2 @@
+время_UTC	операция	адрес	файл	результат	HTTP	байт	тип	sha256
+2026-11-30 09:55:14	sh	python3 .github/downloader/r70/jr.py .work/r70/journals3.tsv .work/r70/jrdbg 2018 jr_seed3.tsv	.work/r70/jr3.log	ok		40	text/plain	90dffa6be12ecda311b7bf4dbf4085a8a0731933eb017bbd9eee4a80a5326dbe

@@ -1,0 +1,2 @@
+время_UTC	операция	адрес	файл	результат	HTTP	байт	тип	sha256
+2026-11-29 03:49:53	ddglist	.github/downloader/books/ddg_q_more.txt	.github/downloader/books/ddg_more.tsv	ok	200	266556	запросов с результатами: 52 из 66	327e5ed59c081904c2e79dc4c69af66176b793f30300fa66fe8b32ee52b419fd

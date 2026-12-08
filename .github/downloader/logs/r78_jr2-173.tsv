@@ -1,0 +1,2 @@
+время_UTC	операция	адрес	файл	результат	HTTP	байт	тип	sha256
+2026-11-30 12:16:38	sh	python3 .github/downloader/r70/jr.py .work/r70/journals3_2.tsv .work/r70/jrdbg3 2023 jr3_seed2.tsv	.work/r70/jr3_2.log	ошибка: код 1		0	text/plain	

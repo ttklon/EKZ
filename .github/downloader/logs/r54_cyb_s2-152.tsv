@@ -1,0 +1,2 @@
+время_UTC	операция	адрес	файл	результат	HTTP	байт	тип	sha256
+2026-11-29 03:44:28	cybersearch	.github/downloader/books/cyber_q3_s2.txt	.github/downloader/books/cyber3_s2.tsv	ok	200	1402485	запросов выполнено: 84 из 84	f32d0992b3ac0144677ecfd8bc3530658a3f1b710f7ac2466d9a9f51022dca66

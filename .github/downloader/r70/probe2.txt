@@ -1,0 +1,7 @@
+opac_index.html	http://lib.sibli.ru/opac/index.php
+opac_n82938.html	http://lib.sibli.ru/opac/index.php?url=/notices/index/IdNotice:82938/Source:default
+opac_n75750.html	http://lib.sibli.ru/opac/index.php?url=/notices/index/IdNotice:75750/Source:default
+opac_n63034.html	http://lib.sibli.ru/opac/index.php?url=/notices/index/IdNotice:63034/Source:default
+opac_n88319.html	http://lib.sibli.ru/opac/index.php?url=/notices/index/IdNotice:88319/Source:default
+elib_82938.pdf	http://lib.sibli.ru/elib/0082938.pdf
+opac_search.html	http://lib.sibli.ru/opac/index.php?url=/SearchForms/index

@@ -84,6 +84,20 @@ def build(code, numbers=None, out=None):
     doc.core_properties.language = "ru-RU"
     doc.core_properties.author = ""
 
+    title = doc.add_paragraph(style="Title")
+    legacy.add_runs(title, TITLES[code])
+    subtitle = doc.add_paragraph()
+    subtitle.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    legacy.para_format(subtitle.paragraph_format, after=18, first=0)
+    legacy.add_runs(subtitle, "//" + ("Пилотные ответы" if len(numbers) < 10 else "Ответы на вопросы") + "//")
+    toc_head = doc.add_paragraph(style="Heading 2")
+    legacy.add_runs(toc_head, "Содержание")
+    for n in numbers:
+        par = doc.add_paragraph()
+        legacy.para_format(par.paragraph_format, after=4, first=0)
+        legacy.link_to_bookmark(par, f"{n}. {questions[n]}", f"q{n:03d}")
+    doc.add_page_break()
+
     for i, n in enumerate(numbers):
         if i:
             doc.add_page_break()
@@ -102,6 +116,6 @@ def build(code, numbers=None, out=None):
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "pilot"
     if mode == "pilot":
-        print(build("adp", [29, 5, 56, 28], ROOT / ".work/Пилот АДП.docx"))
+        print(build("adp", [100, 5, 56, 29], ROOT / "Административная деятельность полиции/3. Новые ответы/Пилот АДП.docx"))
     else:
         print(build(mode))

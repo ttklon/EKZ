@@ -1,19 +1,25 @@
 #!/usr/bin/env python3
-"""Сборка новых ответов в DOCX в стиле согласованного образца.
+"""Сборка новых ответов в DOCX в стиле конспекта.
+
+Слова, их порядок и содержание TXT-файлов не меняются. Скрипт только:
+* сохраняет исходные абзацы и подзаголовки;
+* превращает явные перечисления в пункты;
+* настраивает абзацные отступы и красную строку;
+* выделяет определения, сроки, права, обязанности и ссылки на нормы.
 
 Использование:
-  python build_new_docx.py pilot
-  python build_new_docx.py adp
+  python .work/answer_tools/build_new_docx.py pilot
+  python .work/answer_tools/build_new_docx.py adp
+  python .work/answer_tools/build_new_docx.py pilot /tmp/pilot.docx
 """
 import importlib.util
-import os
 import re
 import sys
 from pathlib import Path
 
 from docx import Document
-from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK
-from docx.shared import Cm, Pt
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.shared import Cm
 
 ROOT = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location("legacy", ROOT / ".work/answer_tools/build_docx_legacy.py")
@@ -39,6 +45,37 @@ TITLES = {
     "krim": "Криминалистика",
 }
 
+ABBREV_END = re.compile(
+    r"(?:^|\s)(?:ст|ч|п|подп|абз|гл|г|др|т|рис|им|ул|д|N|[А-ЯЁA-Z])\.$"
+)
+DEADLINE = re.compile(
+    r"(?<![\w])(?:\d+|одного|одной|двух|трех|четырех|пяти|шести|семи|восьми|девяти|десяти|"
+    r"одиннадцати|двенадцати|тринадцати|четырнадцати|пятнадцати|шестнадцати|семнадцати|"
+    r"восемнадцати|девятнадцати|двадцати|тридцати|сорока|пятидесяти|шестидесяти|"
+    r"семидесяти|восьмидесяти|девяноста|ста|двухсот|трехсот)\s+"
+    r"(?:(?:рабочих|календарных)\s+)?"
+    r"(?:дн(?:я|ей)?|час(?:а|ов)?|сут(?:ки|ок)?|месяц(?:а|ев|е)?|лет|год(?:а|ов)?)(?![\w])",
+    re.IGNORECASE,
+)
+OPERATIVE = re.compile(
+    r"(?<![\w])(?:вправе|не\s+вправе|обязан(?:а|ы)?|запрещается|"
+    r"не\s+допускается|должен|должны|должна|должно|подлежит|подлежат|"
+    r"имеет\s+право|имеют\s+право|имеют\s+обязанность)(?![\w])",
+    re.IGNORECASE,
+)
+PAREN = re.compile(r"\((?:[^()]|\([^()]*\))*\)")
+CITATION_MARKERS = (
+    "ст.", "ч.", "п.", "подп.", "абз.", "гл.", "Закон", "Инструкц",
+    "Положен", "Кодекс", "Указ", "постановлен", "приказ", "С. ",
+)
+DEFINITION_AFTER = (
+    "это ", "принцип", "деятельность", "получение", "присвоение", "проверка",
+    "состояние", "система", "орган", "лица", "субъект", "совокупность",
+    "меры", "мера", "порядок", "решение", "запрет", "ответственность",
+    "основание", "основания", "право", "обязанность", "форма", "часть",
+    "результат", "действие", "бездействие", "акт", "требование",
+)
+
 
 def read_questions(path):
     text = path.read_text(encoding="utf-8-sig")
@@ -56,17 +93,307 @@ def read_questions(path):
     return {n: re.sub(r"\s+", " ", t).strip() for n, t in result.items()}
 
 
-def add_body(doc, text):
-    for raw in text.replace("\r\n", "\n").split("\n"):
+def source_blocks(text):
+    """Строки-абзацы исходника. Двойные звёздочки — только разметка заголовков."""
+    for raw in text.replace("\r\n", "\n").replace("\r", "\n").split("\n"):
         line = raw.strip()
         if not line:
             continue
-        m = re.fullmatch(r"\*\*(.+?)\*\*", line)
-        if m:
-            p = doc.add_paragraph(style="Heading 2")
-            legacy.add_runs(p, m.group(1))
+        heading = re.fullmatch(r"\*\*(.+?)\*\*", line)
+        if heading:
+            yield "heading", heading.group(1).strip()
         else:
-            legacy.add_runs(doc.add_paragraph(), line)
+            yield "text", re.sub(r"\s+", " ", line).strip()
+
+
+def split_sentences(text):
+    """Делит завершённые предложения вне скобок, не меняя знаки и слова."""
+    text = re.sub(r"\s+", " ", text).strip()
+    if not text:
+        return []
+    result = []
+    start = 0
+    depth = 0
+    i = 0
+    while i < len(text):
+        ch = text[i]
+        if ch == "(":
+            depth += 1
+        elif ch == ")" and depth:
+            depth -= 1
+        elif ch in ".!?" and depth == 0:
+            j = i + 1
+            while j < len(text) and text[j].isspace():
+                j += 1
+            # Точка внутри даты, номера статьи или десятичного числа
+            # предложением не является: «31.07.2020», «19.17».
+            numeric_point = (
+                ch == "." and i > 0 and j < len(text)
+                and text[i - 1].isdigit() and text[j].isdigit()
+            )
+            if j < len(text) and not numeric_point and re.match(r"[А-ЯЁA-Z0-9«]", text[j]):
+                prefix = text[start:i + 1]
+                if not ABBREV_END.search(prefix):
+                    result.append(text[start:j].strip())
+                    start = j
+                    i = j - 1
+        i += 1
+    if start < len(text):
+        result.append(text[start:].strip())
+    return [s for s in result if s]
+
+
+def top_level_positions(text, symbol):
+    positions = []
+    depth = 0
+    for i, ch in enumerate(text):
+        if ch == "(":
+            depth += 1
+        elif ch == ")" and depth:
+            depth -= 1
+        elif ch == symbol and depth == 0:
+            positions.append(i)
+    return positions
+
+
+def split_list_sentence(sentence):
+    """Возвращает (вводную часть, пункты) только для явного перечисления."""
+    semis = top_level_positions(sentence, ";")
+    if not semis:
+        return None
+    for colon in top_level_positions(sentence, ":"):
+        tail_semis = [s for s in semis if s > colon]
+        if len(tail_semis) < 1 or len(sentence) - colon < 90:
+            continue
+        stem = sentence[:colon + 1].strip()
+        if len(stem) < 18:
+            continue
+        tail = sentence[colon + 1:].strip()
+        pieces = []
+        start = 0
+        depth = 0
+        for i, ch in enumerate(tail):
+            if ch == "(":
+                depth += 1
+            elif ch == ")" and depth:
+                depth -= 1
+            elif ch == ";" and depth == 0:
+                pieces.append(tail[start:i + 1].strip())
+                start = i + 1
+        pieces.append(tail[start:].strip())
+        pieces = [p for p in pieces if p]
+        if len(pieces) >= 2:
+            return stem, pieces
+    return None
+
+
+def split_tail(tail):
+    pieces = []
+    start = 0
+    depth = 0
+    for i, ch in enumerate(tail):
+        if ch == "(":
+            depth += 1
+        elif ch == ")" and depth:
+            depth -= 1
+        elif ch == ";" and depth == 0:
+            pieces.append(tail[start:i + 1].strip())
+            start = i + 1
+    pieces.append(tail[start:].strip())
+    return [p for p in pieces if p]
+
+
+def split_inline_enumeration(sentence):
+    """Перечень без двоеточия: «Полиция обязана …; …; …»."""
+    if len(top_level_positions(sentence, ";")) < 2:
+        return None
+    patterns = (
+        r"^(.*?положения о том, что)\s+(.+)$",
+        r"^(.*?\b(?:вправе|обязан(?:а|ы)?|обязаны|подлежит|подлежат|"
+        r"являются|составляют|входят))\s+(.+)$",
+    )
+    for pattern in patterns:
+        match = re.match(pattern, sentence)
+        if not match:
+            continue
+        stem, tail = match.group(1).strip(), match.group(2).strip()
+        if not (15 <= len(stem) <= 240):
+            continue
+        pieces = split_tail(tail)
+        if len(pieces) >= 3 and all(len(piece) >= 15 for piece in pieces):
+            return stem, pieces
+    return None
+
+
+def split_enumeration(sentence):
+    return split_list_sentence(sentence) or split_inline_enumeration(sentence)
+
+
+def is_definition(text):
+    head = text[:180]
+    if " — " not in head:
+        return False
+    before, after = head.split(" — ", 1)
+    return 2 <= len(before.split()) <= 14 and after.startswith(DEFINITION_AFTER)
+
+
+def add_rich(par, text, lead_bold=False, stem_bold=False):
+    """Добавляет неизменный текст, расставляя только полужирный/курсив/подчёркивание."""
+    if not text:
+        return
+    props = [set() for _ in text]
+
+    def mark(start, end, prop):
+        for i in range(max(0, start), min(len(text), end)):
+            props[i].add(prop)
+
+    for match in PAREN.finditer(text):
+        value = match.group(0)
+        if any(token in value for token in CITATION_MARKERS):
+            mark(match.start(), match.end(), "italic")
+    for match in DEADLINE.finditer(text):
+        mark(match.start(), match.end(), "bold")
+    for match in OPERATIVE.finditer(text):
+        mark(match.start(), match.end(), "underline")
+    if stem_bold:
+        colon = text.find(":")
+        if 10 <= colon <= 130:
+            mark(0, colon + 1, "bold")
+        elif colon < 0 and len(text) <= 180:
+            mark(0, len(text), "bold")
+    elif lead_bold:
+        dash = text.find(" — ")
+        if 0 < dash <= 150:
+            mark(0, dash, "bold")
+        else:
+            first_sentence_end = min((x for x in (text.find(". "), text.find(": ")) if x >= 0), default=-1)
+            if 20 <= first_sentence_end <= 125:
+                mark(0, first_sentence_end, "bold")
+
+    start = 0
+    current = set(props[0])
+    for i in range(1, len(text) + 1):
+        value = set(props[i]) if i < len(text) else None
+        if value != current:
+            run = par.add_run(legacy.typo(text[start:i]))
+            run.bold = "bold" in current
+            run.italic = "italic" in current
+            run.underline = "underline" in current
+            start = i
+            current = value if value is not None else set()
+
+
+def add_normal(doc, text, definition=False, lead_bold=False):
+    par = doc.add_paragraph()
+    legacy.para_format(par.paragraph_format, before=0, after=6, left=0, first=0)
+    par.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    par.paragraph_format.line_spacing = 1.08
+    par.paragraph_format.widow_control = True
+    if definition:
+        par.paragraph_format.left_indent = Cm(0.35)
+        par.paragraph_format.right_indent = Cm(0.2)
+        legacy.border(par, "left", size=14, space=7, color="808080")
+    else:
+        par.paragraph_format.first_line_indent = Cm(1.25)
+    add_rich(par, text, lead_bold=lead_bold)
+    return par
+
+
+def add_list_stem(doc, text):
+    par = doc.add_paragraph()
+    legacy.para_format(par.paragraph_format, before=4, after=4, left=0, first=1.25)
+    par.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    par.paragraph_format.line_spacing = 1.04
+    add_rich(par, text, stem_bold=True)
+    return par
+
+
+def add_list_item(doc, text):
+    par = doc.add_paragraph()
+    legacy.para_format(par.paragraph_format, before=0, after=3, left=1.1, first=-0.55)
+    par.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    par.paragraph_format.line_spacing = 1.04
+    par.paragraph_format.tab_stops.add_tab_stop(Cm(1.1))
+    marker = par.add_run("–\t")
+    marker.bold = True
+    add_rich(par, text)
+    return par
+
+
+def add_text_block(doc, text):
+    sentences = split_sentences(text)
+    i = 0
+    first_in_block = True
+    while i < len(sentences):
+        parsed = split_enumeration(sentences[i])
+        if parsed:
+            stem, items = parsed
+            add_list_stem(doc, stem)
+            for item in items:
+                add_list_item(doc, item)
+            i += 1
+            first_in_block = False
+            continue
+        chunk = sentences[i]
+        i += 1
+        while i < len(sentences) and not split_enumeration(sentences[i]):
+            if len(chunk) >= 360 and len(chunk) + 1 + len(sentences[i]) > 820:
+                break
+            chunk += " " + sentences[i]
+            i += 1
+        add_normal(doc, chunk, definition=is_definition(chunk), lead_bold=first_in_block)
+        first_in_block = False
+
+
+def add_body(doc, text):
+    for kind, value in source_blocks(text):
+        if kind == "heading":
+            add_section_heading(doc, value)
+        else:
+            add_text_block(doc, value)
+
+
+def add_section_heading(doc, text):
+    par = doc.add_paragraph(style="Heading 2")
+    par.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    legacy.add_runs(par, text)
+    for run in par.runs:
+        run.underline = True
+    legacy.border(par, "bottom", size=4, space=3, color="808080")
+    return par
+
+
+def add_question_heading(doc, number, title):
+    par = doc.add_paragraph(style="Heading 1")
+    par.paragraph_format.page_break_before = False
+    par.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    par.paragraph_format.space_after = legacy.Pt(10)
+    number_run = par.add_run(legacy.typo(f"Вопрос {number}. "))
+    number_run.bold = True
+    number_run.underline = True
+    title_run = par.add_run(legacy.typo(title))
+    title_run.bold = True
+    legacy.border(par, "bottom", size=8, space=5, color="000000")
+    legacy.bookmark(par, f"q{number:03d}", number)
+    return par
+
+
+def add_toc_entry(doc, number, title):
+    par = doc.add_paragraph()
+    legacy.para_format(par.paragraph_format, after=4, left=0.85, first=-0.85)
+    par.paragraph_format.tab_stops.add_tab_stop(Cm(0.85))
+    legacy.link_to_bookmark(par, f"{number}.\t{title}", f"q{number:03d}")
+    nodes = par._p.findall(".//" + legacy.qn("w:t"))
+    if nodes:
+        num, heading = nodes[-1].text.split("\t", 1)
+        nodes[-1].text = num
+        tab = legacy.OxmlElement("w:tab")
+        nodes[-1].addnext(tab)
+        text_node = legacy.OxmlElement("w:t")
+        text_node.set(legacy.qn("xml:space"), "preserve")
+        text_node.text = heading
+        tab.addnext(text_node)
+    return par
 
 
 def build(code, numbers=None, out=None):
@@ -80,31 +407,30 @@ def build(code, numbers=None, out=None):
 
     doc = Document()
     legacy.prepare(doc)
+    legacy.style_fonts(doc.styles["Title"], 18, bold=True)
     doc.core_properties.title = f"{TITLES[code]}. Ответы на вопросы"
     doc.core_properties.language = "ru-RU"
     doc.core_properties.author = ""
 
     title = doc.add_paragraph(style="Title")
+    title.alignment = WD_ALIGN_PARAGRAPH.CENTER
     legacy.add_runs(title, TITLES[code])
     subtitle = doc.add_paragraph()
     subtitle.alignment = WD_ALIGN_PARAGRAPH.CENTER
     legacy.para_format(subtitle.paragraph_format, after=18, first=0)
     legacy.add_runs(subtitle, "//" + ("Пилотные ответы" if len(numbers) < 10 else "Ответы на вопросы") + "//")
-    toc_head = doc.add_paragraph(style="Heading 2")
-    legacy.add_runs(toc_head, "Содержание")
+
+    toc_head = add_section_heading(doc, "Содержание")
+    toc_head.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    toc_head.paragraph_format.page_break_before = False
     for n in numbers:
-        par = doc.add_paragraph()
-        legacy.para_format(par.paragraph_format, after=4, first=0)
-        legacy.link_to_bookmark(par, f"{n}. {questions[n]}", f"q{n:03d}")
+        add_toc_entry(doc, n, questions[n])
     doc.add_page_break()
 
     for i, n in enumerate(numbers):
         if i:
             doc.add_page_break()
-        head = doc.add_paragraph(style="Heading 1")
-        head.paragraph_format.page_break_before = False
-        legacy.add_runs(head, f"Вопрос {n}. {questions[n]}")
-        legacy.bookmark(head, f"q{n:03d}", n)
+        add_question_heading(doc, n, questions[n])
         add_body(doc, (folder / f"{n}.txt").read_text(encoding="utf-8"))
 
     out = Path(out) if out else folder / f"{TITLES[code]}. Ответы на вопросы.docx"
@@ -115,7 +441,8 @@ def build(code, numbers=None, out=None):
 
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "pilot"
+    output = sys.argv[2] if len(sys.argv) > 2 else None
     if mode == "pilot":
-        print(build("adp", [100, 5, 56, 29], ROOT / "Административная деятельность полиции/3. Новые ответы/Пилот АДП.docx"))
+        print(build("adp", [100, 5, 56, 29], output or ROOT / "Административная деятельность полиции/3. Новые ответы/Пилот АДП.docx"))
     else:
-        print(build(mode))
+        print(build(mode, out=output))

@@ -66,6 +66,73 @@ OPERATIVE = re.compile(
     re.IGNORECASE,
 )
 PAREN = re.compile(r"\((?:[^()]|\([^()]*\))*\)")
+QUOTE = re.compile(r"«[^»]{2,180}»")
+ARTICLE_REF = re.compile(
+    r"(?<![\w])(?:ст\.|ч\.|п\.|подп\.|стать[яеию]|част[ьи]|пункт\w*|подпункт\w*)"
+    r"\s*\d+(?:[.,]\d+)*(?:\s+[А-ЯЁA-Z][^.()]{0,55})?"
+)
+KEY_TERM = re.compile(
+    r"(?<![\w])(?:"
+    r"(?P<rights>прав\w*\s+и\s+свобод\w*)|"
+    r"(?P<police>полици\w*)|"
+    r"(?P<employee>сотрудник\w*\s+полиции)|"
+    r"(?P<applicant>заявител\w*)|"
+    r"(?P<citizen>граждан\w*)|"
+    r"(?P<official>должностн\w*\s+лиц\w*)|"
+    r"(?P<mvd>МВД\s+России)|"
+    r"(?P<kusp>КУСП)|"
+    r"(?P<gibdd>Госавтоинспекци\w*)|"
+    r"(?P<passport>паспорт\w*)|"
+    r"(?P<statement>заявлени\w*)|"
+    r"(?P<report>сообщени\w*)|"
+    r"(?P<registration>регистраци\w*)|"
+    r"(?P<decision>разрешени\w*)|"
+    r"(?P<control>контрол\w*)|"
+    r"(?P<supervision>надзор\w*)|"
+    r"(?P<responsibility>ответственност\w*)|"
+    r"(?P<authority>полномочи\w*)|"
+    r"(?P<duty>обязанност\w*)|"
+    r"(?P<document>документ\w*)|"
+    r"(?P<crime>преступлени\w*)|"
+    r"(?P<offense>правонарушени\w*)|"
+    r"(?P<incident>происшестви\w*)|"
+    r"(?P<traffic>дорожн\w*\s+движени\w*)|"
+    r"(?P<safety>безопасност\w*)|"
+    r"(?P<vehicle>транспортн\w*\s+средств\w*)|"
+    r"(?P<order>порядок\w*)|"
+    r"(?P<basis>основани\w*)|"
+    r"(?P<law>федеральн\w*\s+закон\w*)|"
+    r"(?P<check>провер\w*)|"
+    r"(?P<review>рассмотрени\w*)"
+    r")(?![\w])",
+    re.IGNORECASE,
+)
+PROCESS_VERB = re.compile(
+    r"(?<![\w])(?:"
+    r"(?P<accept>принима\w+)|"
+    r"(?P<register>регистрир\w+)|"
+    r"(?P<consider>рассматрива\w+)|"
+    r"(?P<check>провер\w+)|"
+    r"(?P<send>направля\w+)|"
+    r"(?P<issue>выда\w+)|"
+    r"(?P<draw>составля\w+)|"
+    r"(?P<carry>осуществля\w+)|"
+    r"(?P<ensure>обеспечива\w+)|"
+    r"(?P<conduct>проводи\w+)|"
+    r"(?P<inform>информиру\w+)|"
+    r"(?P<explain>разъясня\w+)|"
+    r"(?P<control>контролир\w+)|"
+    r"(?P<appeal>обжалу\w+)|"
+    r"(?P<forbid>запреща\w+)|"
+    r"(?P<deliver>доставля\w+)|"
+    r"(?P<detain>задержива\w+)|"
+    r"(?P<remove>изыма\w+)|"
+    r"(?P<stop>останавлива\w+)|"
+    r"(?P<apply>применя\w+)|"
+    r"(?P<report>сообща\w+)"
+    r")(?![\w])",
+    re.IGNORECASE,
+)
 CITATION_MARKERS = (
     "ст.", "ч.", "п.", "подп.", "абз.", "гл.", "Закон", "Инструкц",
     "Положен", "Кодекс", "Указ", "постановлен", "приказ", "С. ",
@@ -104,9 +171,22 @@ def read_questions(path):
         if m:
             current = int(m.group(1))
             result[current] = m.group(2).strip()
-        elif current is not None and line:
-            result[current] += " " + line
-    return {n: re.sub(r"\s+", " ", t).strip() for n, t in result.items()}
+        elif current is not None:
+            # Сохраняем абзацы исходника: пустая строка разделяет смысловые
+            # блоки, а обычный перенос строки внутри абзаца остаётся пробелом.
+            if line:
+                if result[current].endswith("\n"):
+                    result[current] += line
+                else:
+                    result[current] += " " + line
+            elif not result[current].endswith("\n"):
+                result[current] += "\n"
+    cleaned = {}
+    for n, text in result.items():
+        text = re.sub(r"[ \t]+", " ", text)
+        text = re.sub(r" *\n+ *", "\n", text)
+        cleaned[n] = text.strip()
+    return cleaned
 
 
 def source_blocks(text):
@@ -283,36 +363,45 @@ def set_color(run, color):
 
 def list_lead_length(text):
     """Естественная опорная часть пункта, которую полезно сделать полужирной."""
-    clean = text.rstrip(";.")
-    if 3 <= len(clean) <= 58:
-        return len(clean)
+    # Короткий пункт не красим целиком: иначе страница превращается
+    # в сплошное полужирное полотно. В нём работают внутренние термины,
+    # а опорная часть выделяется только при наличии естественного рубежа.
     for sep in (" — ", ":", "."):
         pos = text.find(sep)
-        if 8 <= pos <= 80:
+        if 8 <= pos <= 55:
             return pos + (1 if sep == "." else 0)
-    commas = top_level_positions(text, ",")
-    if commas and 12 <= commas[0] <= 70:
-        return commas[0]
-    words = list(re.finditer(r"\S+", text))
-    stop = {
-        "в", "во", "на", "по", "о", "об", "для", "при", "к", "с", "со", "из",
-        "у", "над", "под", "и", "или", "а", "что", "который", "которая", "которые",
-    }
-    for word in words[2:8]:
-        if word.group(0).lower() in stop and 12 <= word.start() <= 72:
-            return word.start()
-    first = words[0].group(0) if words else ""
-    if re.match(r"^(?:не\s+)?[а-яё]+(?:ть|ться|ти)$", first, re.IGNORECASE):
-        count = 6 if first.lower() == "не" else 5
-        if len(words) >= count:
-            end = words[count - 1].end()
-            if end <= 72:
-                return end
     return 0
 
 
+def split_semicolon_block(sentence):
+    """Длинное перечисление через «;» раскладывается в пункты без потери знаков."""
+    if len(sentence) < 560:
+        return None
+    positions = top_level_positions(sentence, ";")
+    if len(positions) < 2:
+        return None
+    pieces = []
+    start = 0
+    for pos in positions:
+        piece = sentence[start:pos + 1].strip()
+        if piece:
+            pieces.append(piece)
+        start = pos + 1
+    tail = sentence[start:].strip()
+    if tail:
+        pieces.append(tail)
+    if len(pieces) < 3 or any(len(piece) < 25 for piece in pieces):
+        return None
+    return pieces
+
+
 def add_rich(par, text, lead_bold=False, stem_bold=False, list_lead=False):
-    """Добавляет неизменный текст, расставляя только визуальные акценты."""
+    """Добавляет неизменный текст, расставляя визуальные акценты по смыслу.
+
+    В отличие от выделения только начала абзаца здесь размечаются термины,
+    нормативные ссылки, процессуальные действия, определения, сроки и
+    предписывающие конструкции во всём предложении.
+    """
     if not text:
         return
     props = [set() for _ in text]
@@ -321,14 +410,76 @@ def add_rich(par, text, lead_bold=False, stem_bold=False, list_lead=False):
         for i in range(max(0, start), min(len(text), end)):
             props[i].add(prop)
 
+    def mark_re(pattern, prop, skip_citation=False):
+        for match in pattern.finditer(text):
+            if skip_citation and all("citation" in props[i] for i in range(match.start(), match.end())):
+                continue
+            mark(match.start(), match.end(), prop)
+
+    # Нормативные ссылки: и заключённые в скобки, и встречающиеся в строке.
     for match in PAREN.finditer(text):
         value = match.group(0)
         if any(token in value for token in CITATION_MARKERS):
             mark(match.start(), match.end(), "citation")
-    for match in DEADLINE.finditer(text):
-        mark(match.start(), match.end(), "deadline")
-    for match in OPERATIVE.finditer(text):
-        mark(match.start(), match.end(), "operative")
+    mark_re(ARTICLE_REF, "citation")
+
+    # Названия актов — курсивом; дословные нормативные цитаты — полужирным.
+    for match in QUOTE.finditer(text):
+        # Всё, что уже находится внутри нормативной ссылки, остаётся
+        # курсивной ссылкой и не превращается в отдельную цитату.
+        if all("citation" in props[i] for i in range(match.start(), match.end())):
+            mark(match.start(), match.end(), "citation")
+            continue
+        before = text[max(0, match.start() - 130):match.start()]
+        act_title = bool(re.search(
+            r"(?:Федеральн\w*\s+(?:конституционн\w*\s+)?закон\w*|"
+            r"Кодекс\w*|Конституци\w*|Указ\w*|Положени\w*|"
+            r"Инструкци\w*|постановлен\w*|приказ\w*|Закон\w*)\s*$",
+            before,
+            re.IGNORECASE,
+        ))
+        mark(match.start(), match.end(), "citation" if act_title else "quote")
+
+    mark_re(DEADLINE, "deadline", skip_citation=True)
+    mark_re(OPERATIVE, "operative")
+    # Повторяющийся термин не красится механически в каждом предложении:
+    # в пределах одного абзаца достаточно шести разных смысловых опор.
+    seen_terms = set()
+    for match in KEY_TERM.finditer(text):
+        if all("citation" in props[i] for i in range(match.start(), match.end())):
+            continue
+        key = match.group(0).lower()
+        if key in seen_terms:
+            continue
+        if len(seen_terms) >= 6:
+            break
+        seen_terms.add(key)
+        mark(match.start(), match.end(), "term")
+    mark_re(PROCESS_VERB, "process", skip_citation=True)
+
+    # Подлежащее определения выделяется независимо от места в ответе.
+    definition_subject = re.match(r"^(.{3,145}?)\s+—\s+(.{0,80})", text)
+    if definition_subject:
+        before_words = definition_subject.group(1).split()
+        after = definition_subject.group(2)
+        if 2 <= len(before_words) <= 14 and after.startswith(DEFINITION_AFTER):
+            mark(0, definition_subject.end(1), "lead")
+    represents = re.match(r"^(.{3,125}?)\s+представляет собой\s+", text, re.IGNORECASE)
+    if represents:
+        mark(0, represents.end(1), "lead")
+
+    # Подчёркиванием отмечаются предписывающие слова и ключевые участники.
+    for match in re.finditer(
+        r"(?<![\w])(?:сотрудник\w*\s+полиции|должностн\w*\s+лиц\w*|"
+        r"заявител\w*|Президент\w*\s+(?:Российской\s+Федерации|РФ)|"
+        r"Правительств\w*\s+(?:Российской\s+Федерации|РФ)|МВД\s+России)(?![\w])",
+        text,
+        re.IGNORECASE,
+    ):
+        if not any("citation" in props[i] for i in range(match.start(), match.end())):
+            mark(match.start(), match.end(), "under")
+            break
+
     if list_lead:
         end = list_lead_length(text)
         if end:
@@ -363,14 +514,22 @@ def add_rich(par, text, lead_bold=False, stem_bold=False, list_lead=False):
             deadline = "deadline" in current
             operative = "operative" in current
             citation = "citation" in current
-            run.bold = lead or deadline or operative
-            run.italic = citation
-            run.underline = operative
-            if lead:
+            term = "term" in current
+            process = "process" in current
+            quote = "quote" in current
+            underlined = "under" in current
+            run.bold = lead or deadline or term or quote
+            run.italic = citation or process
+            run.underline = operative or underlined
+            if lead or quote:
                 set_color(run, NAVY)
+            elif term:
+                set_color(run, "1F1F1F")
             if citation:
                 set_color(run, GRAY)
                 run.font.size = Pt(12)
+            elif process:
+                set_color(run, "3F5F6C")
             if deadline:
                 set_color(run, RED)
                 shade_run(run, PALE_RED)
@@ -379,16 +538,15 @@ def add_rich(par, text, lead_bold=False, stem_bold=False, list_lead=False):
             start = i
             current = value if value is not None else set()
 
-
 def is_rule(text):
     return bool(OPERATIVE.search(text[:220]))
 
 
 def add_normal(doc, text, definition=False, lead_bold=False):
     par = doc.add_paragraph()
-    legacy.para_format(par.paragraph_format, before=0, after=6, left=0, first=0)
+    legacy.para_format(par.paragraph_format, before=0, after=8, left=0, first=0)
     par.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
-    par.paragraph_format.line_spacing = 1.08
+    par.paragraph_format.line_spacing = 1.12
     par.paragraph_format.widow_control = True
     rule = is_rule(text)
     if definition:
@@ -406,7 +564,7 @@ def add_normal(doc, text, definition=False, lead_bold=False):
         shade_paragraph(par, PALE_GOLD)
         legacy.border(par, "left", size=16, space=6, color=GOLD)
     else:
-        par.paragraph_format.first_line_indent = Cm(1.25)
+        par.paragraph_format.first_line_indent = Cm(1.1)
     add_rich(par, text, lead_bold=lead_bold)
     return par
 
@@ -455,18 +613,42 @@ def add_text_block(doc, text):
             first_in_block = False
             continue
         if is_definition(sentences[i]):
-            add_normal(doc, sentences[i], definition=True, lead_bold=True)
+            add_normal(doc, sentences[i], definition=True, lead_bold=False)
+            i += 1
+            first_in_block = False
+            continue
+        semicolon_items = split_semicolon_block(sentences[i])
+        if semicolon_items:
+            add_list_stem(doc, semicolon_items[0])
+            for index, item in enumerate(semicolon_items[1:]):
+                add_list_item(doc, item, index)
             i += 1
             first_in_block = False
             continue
         chunk = sentences[i]
         i += 1
         while i < len(sentences) and not split_enumeration(sentences[i]) and not is_definition(sentences[i]):
-            if len(chunk) >= 360 and len(chunk) + 1 + len(sentences[i]) > 820:
+            nxt = sentences[i]
+            # Абзац остаётся смысловым фрагментом, а не полотном на 800–1500
+            # знаков. Новая мысль, вводный оборот или превышение ориентира
+            # начинают следующий абзац с красной строки.
+            new_thought = re.match(
+                r"^(?:Кроме того|Вместе с тем|При этом|Однако|Также|"
+                r"В соответствии|Согласно|В случае|В целях|Порядок|"
+                r"Основани\w*|Сотрудник\w*|Запрещается|Не допускается|"
+                r"Таким образом|Следовательно|Одновременно|После|До)\b",
+                nxt,
+                re.IGNORECASE,
+            )
+            if len(chunk) + 1 + len(nxt) > 560:
                 break
-            chunk += " " + sentences[i]
+            if len(chunk) >= 280 and new_thought:
+                break
+            chunk += " " + nxt
             i += 1
-        add_normal(doc, chunk, definition=False, lead_bold=first_in_block)
+        # Основной акцент теперь распределён внутри всего абзаца, поэтому
+        # дополнительно красить его начало не требуется.
+        add_normal(doc, chunk, definition=False, lead_bold=False)
         first_in_block = False
 
 

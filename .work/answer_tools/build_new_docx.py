@@ -9,7 +9,6 @@ import importlib.util
 import os
 import re
 import sys
-from datetime import datetime
 from pathlib import Path
 
 from docx import Document
@@ -81,19 +80,16 @@ def build(code, numbers=None, out=None):
 
     doc = Document()
     legacy.prepare(doc)
-    doc.core_properties.title = f"{TITLES[code]}. Ответы на вопросы" + (" — редакция 2" if len(numbers) < 10 else "")
+    doc.core_properties.title = f"{TITLES[code]}. Ответы на вопросы"
     doc.core_properties.language = "ru-RU"
     doc.core_properties.author = ""
-    if len(numbers) < 10:
-        doc.core_properties.comments = "Редакция 2 от 9 декабря 2026 г.: добавлены положения Федерального закона № 59-ФЗ и приказа МВД России № 444, расширены ответы 5, 29 и 100."
-        doc.core_properties.modified = datetime(2026, 12, 9, 9, 40, 0)
 
     title = doc.add_paragraph(style="Title")
     legacy.add_runs(title, TITLES[code])
     subtitle = doc.add_paragraph()
     subtitle.alignment = WD_ALIGN_PARAGRAPH.CENTER
     legacy.para_format(subtitle.paragraph_format, after=18, first=0)
-    legacy.add_runs(subtitle, "//" + ("Пилотные ответы · редакция 2 · 9 декабря 2026 г." if len(numbers) < 10 else "Ответы на вопросы") + "//")
+    legacy.add_runs(subtitle, "//" + ("Пилотные ответы" if len(numbers) < 10 else "Ответы на вопросы") + "//")
     toc_head = doc.add_paragraph(style="Heading 2")
     legacy.add_runs(toc_head, "Содержание")
     for n in numbers:
@@ -119,8 +115,7 @@ def build(code, numbers=None, out=None):
 
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "pilot"
-    if mode in {"pilot", "pilot2"}:
-        name = "Пилот АДП — редакция 2.docx" if mode == "pilot2" else "Пилот АДП.docx"
-        print(build("adp", [100, 5, 56, 29], ROOT / "Административная деятельность полиции/3. Новые ответы" / name))
+    if mode == "pilot":
+        print(build("adp", [100, 5, 56, 29], ROOT / "Административная деятельность полиции/3. Новые ответы/Пилот АДП.docx"))
     else:
         print(build(mode))

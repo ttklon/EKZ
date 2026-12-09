@@ -1,0 +1,39 @@
+{
+  "source_repository": "https://github.com/ttklon/EKZ",
+  "source_branch_reported_by_user": "1.1.1",
+  "source_branch_found": "111",
+  "source_commit": "7d4ed6cca59b6444b8b7a65053b5ddc1d1e12ca6",
+  "purpose": "Preserve the uploaded original answers in Git history before their required removal from the working tree.",
+  "files": [
+    {
+      "name": "АДП краткий экзамен (1).docx",
+      "size": 496888,
+      "sha256": "7f6a608815946fe43c60b0dba186486e925658552cf6d0197e15ed3437224100"
+    },
+    {
+      "name": "АДП подробный экзамен (1).docx",
+      "size": 1114156,
+      "sha256": "46f0d2a7f10da10cff059b172d589a3354897ae43b85954adf1f7f34110a54bb"
+    },
+    {
+      "name": "Криминалистика краткий зачёт (1).docx",
+      "size": 225252,
+      "sha256": "39e90c5ee05aac7991a8551e4c47b765b5143cb64ebc20329b5475f5abec6026"
+    },
+    {
+      "name": "ТСП краткий зачёт (1).docx",
+      "size": 237593,
+      "sha256": "fd3a4169e8b563ca8f2a97a7574d16759d54aad8e362baf9ec51216df0758053"
+    },
+    {
+      "name": "УП краткий экзамен (1).docx",
+      "size": 553980,
+      "sha256": "9d81784f5d8f90792e94a693200a640c1e1d73089a855dab4351605ca0a4d288"
+    },
+    {
+      "name": "УПП краткий экзамен (1).docx",
+      "size": 229202,
+      "sha256": "366f9d6c514ae97db16f886b6265362fe2b12c9b7dc536ebaf8924f59236aff7"
+    }
+  ]
+}

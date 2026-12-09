@@ -19,7 +19,9 @@ from pathlib import Path
 
 from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
-from docx.shared import Cm
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+from docx.shared import Cm, Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location("legacy", ROOT / ".work/answer_tools/build_docx_legacy.py")
@@ -75,6 +77,20 @@ DEFINITION_AFTER = (
     "основание", "основания", "право", "обязанность", "форма", "часть",
     "результат", "действие", "бездействие", "акт", "требование",
 )
+
+# Спокойная «конспективная» палитра: синие опорные конструкции, красные сроки.
+NAVY = "17365D"
+BLUE = "1F4E79"
+ACCENT = "2F75B5"
+PALE_BLUE = "EAF2F8"
+PALE_BLUE_2 = "F5F9FD"
+GOLD = "9C7A00"
+PALE_GOLD = "FFF6DB"
+RED = "9C0006"
+PALE_RED = "FCE8E6"
+GRAY = "595959"
+PALE_GRAY = "F3F4F6"
+WHITE = "FFFFFF"
 
 
 def read_questions(path):
@@ -231,14 +247,72 @@ def split_enumeration(sentence):
 
 def is_definition(text):
     head = text[:180]
-    if " — " not in head:
-        return False
-    before, after = head.split(" — ", 1)
-    return 2 <= len(before.split()) <= 14 and after.startswith(DEFINITION_AFTER)
+    if " — " in head:
+        before, after = head.split(" — ", 1)
+        if 2 <= len(before.split()) <= 14 and after.startswith(DEFINITION_AFTER):
+            return True
+    match = re.match(r"^(.{3,110}?)\s+представляет собой\s+", head)
+    return bool(match)
 
 
-def add_rich(par, text, lead_bold=False, stem_bold=False):
-    """Добавляет неизменный текст, расставляя только полужирный/курсив/подчёркивание."""
+def shade_paragraph(par, fill):
+    ppr = par._p.get_or_add_pPr()
+    shd = ppr.find(qn("w:shd"))
+    if shd is None:
+        shd = OxmlElement("w:shd")
+        ppr.append(shd)
+    shd.set(qn("w:val"), "clear")
+    shd.set(qn("w:color"), "auto")
+    shd.set(qn("w:fill"), fill)
+
+
+def shade_run(run, fill):
+    rpr = run._r.get_or_add_rPr()
+    shd = rpr.find(qn("w:shd"))
+    if shd is None:
+        shd = OxmlElement("w:shd")
+        rpr.append(shd)
+    shd.set(qn("w:val"), "clear")
+    shd.set(qn("w:color"), "auto")
+    shd.set(qn("w:fill"), fill)
+
+
+def set_color(run, color):
+    run.font.color.rgb = RGBColor.from_string(color)
+
+
+def list_lead_length(text):
+    """Естественная опорная часть пункта, которую полезно сделать полужирной."""
+    clean = text.rstrip(";.")
+    if 3 <= len(clean) <= 58:
+        return len(clean)
+    for sep in (" — ", ":", "."):
+        pos = text.find(sep)
+        if 8 <= pos <= 80:
+            return pos + (1 if sep == "." else 0)
+    commas = top_level_positions(text, ",")
+    if commas and 12 <= commas[0] <= 70:
+        return commas[0]
+    words = list(re.finditer(r"\S+", text))
+    stop = {
+        "в", "во", "на", "по", "о", "об", "для", "при", "к", "с", "со", "из",
+        "у", "над", "под", "и", "или", "а", "что", "который", "которая", "которые",
+    }
+    for word in words[2:8]:
+        if word.group(0).lower() in stop and 12 <= word.start() <= 72:
+            return word.start()
+    first = words[0].group(0) if words else ""
+    if re.match(r"^(?:не\s+)?[а-яё]+(?:ть|ться|ти)$", first, re.IGNORECASE):
+        count = 6 if first.lower() == "не" else 5
+        if len(words) >= count:
+            end = words[count - 1].end()
+            if end <= 72:
+                return end
+    return 0
+
+
+def add_rich(par, text, lead_bold=False, stem_bold=False, list_lead=False):
+    """Добавляет неизменный текст, расставляя только визуальные акценты."""
     if not text:
         return
     props = [set() for _ in text]
@@ -250,25 +324,34 @@ def add_rich(par, text, lead_bold=False, stem_bold=False):
     for match in PAREN.finditer(text):
         value = match.group(0)
         if any(token in value for token in CITATION_MARKERS):
-            mark(match.start(), match.end(), "italic")
+            mark(match.start(), match.end(), "citation")
     for match in DEADLINE.finditer(text):
-        mark(match.start(), match.end(), "bold")
+        mark(match.start(), match.end(), "deadline")
     for match in OPERATIVE.finditer(text):
-        mark(match.start(), match.end(), "underline")
-    if stem_bold:
+        mark(match.start(), match.end(), "operative")
+    if list_lead:
+        end = list_lead_length(text)
+        if end:
+            mark(0, end, "lead")
+    elif stem_bold:
         colon = text.find(":")
         if 10 <= colon <= 130:
-            mark(0, colon + 1, "bold")
+            mark(0, colon + 1, "lead")
         elif colon < 0 and len(text) <= 180:
-            mark(0, len(text), "bold")
+            mark(0, len(text), "lead")
     elif lead_bold:
         dash = text.find(" — ")
+        paren = text.find(" (")
+        commas = top_level_positions(text, ",")
+        first_sentence_end = min((x for x in (text.find(". "), text.find(": ")) if x >= 0), default=-1)
         if 0 < dash <= 150:
-            mark(0, dash, "bold")
-        else:
-            first_sentence_end = min((x for x in (text.find(". "), text.find(": ")) if x >= 0), default=-1)
-            if 20 <= first_sentence_end <= 125:
-                mark(0, first_sentence_end, "bold")
+            mark(0, dash, "lead")
+        elif 25 <= paren <= 175 and (first_sentence_end < 0 or paren < first_sentence_end):
+            mark(0, paren, "lead")
+        elif commas and 15 <= commas[0] <= 80 and (first_sentence_end < 0 or commas[0] < first_sentence_end):
+            mark(0, commas[0], "lead")
+        elif 20 <= first_sentence_end <= 125:
+            mark(0, first_sentence_end, "lead")
 
     start = 0
     current = set(props[0])
@@ -276,11 +359,29 @@ def add_rich(par, text, lead_bold=False, stem_bold=False):
         value = set(props[i]) if i < len(text) else None
         if value != current:
             run = par.add_run(legacy.typo(text[start:i]))
-            run.bold = "bold" in current
-            run.italic = "italic" in current
-            run.underline = "underline" in current
+            lead = "lead" in current
+            deadline = "deadline" in current
+            operative = "operative" in current
+            citation = "citation" in current
+            run.bold = lead or deadline or operative
+            run.italic = citation
+            run.underline = operative
+            if lead:
+                set_color(run, NAVY)
+            if citation:
+                set_color(run, GRAY)
+                run.font.size = Pt(12)
+            if deadline:
+                set_color(run, RED)
+                shade_run(run, PALE_RED)
+            if operative:
+                set_color(run, BLUE)
             start = i
             current = value if value is not None else set()
+
+
+def is_rule(text):
+    return bool(OPERATIVE.search(text[:220]))
 
 
 def add_normal(doc, text, definition=False, lead_bold=False):
@@ -289,10 +390,21 @@ def add_normal(doc, text, definition=False, lead_bold=False):
     par.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
     par.paragraph_format.line_spacing = 1.08
     par.paragraph_format.widow_control = True
+    rule = is_rule(text)
     if definition:
-        par.paragraph_format.left_indent = Cm(0.35)
-        par.paragraph_format.right_indent = Cm(0.2)
-        legacy.border(par, "left", size=14, space=7, color="808080")
+        par.paragraph_format.left_indent = Cm(0.4)
+        par.paragraph_format.right_indent = Cm(0.25)
+        par.paragraph_format.space_before = Pt(6)
+        par.paragraph_format.space_after = Pt(8)
+        shade_paragraph(par, PALE_BLUE)
+        legacy.border(par, "left", size=22, space=7, color=ACCENT)
+        legacy.border(par, ("top", "bottom", "right"), size=4, space=5, color="C9D8E8")
+    elif rule:
+        par.paragraph_format.first_line_indent = Cm(1.25)
+        par.paragraph_format.left_indent = Cm(0.2)
+        par.paragraph_format.right_indent = Cm(0.15)
+        shade_paragraph(par, PALE_GOLD)
+        legacy.border(par, "left", size=16, space=6, color=GOLD)
     else:
         par.paragraph_format.first_line_indent = Cm(1.25)
     add_rich(par, text, lead_bold=lead_bold)
@@ -301,22 +413,30 @@ def add_normal(doc, text, definition=False, lead_bold=False):
 
 def add_list_stem(doc, text):
     par = doc.add_paragraph()
-    legacy.para_format(par.paragraph_format, before=4, after=4, left=0, first=1.25)
+    legacy.para_format(par.paragraph_format, before=7, after=4, left=0.25, first=0)
+    par.paragraph_format.right_indent = Cm(0.15)
     par.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
     par.paragraph_format.line_spacing = 1.04
+    par.paragraph_format.keep_with_next = True
+    shade_paragraph(par, PALE_BLUE)
+    legacy.border(par, "left", size=18, space=6, color=ACCENT)
     add_rich(par, text, stem_bold=True)
     return par
 
 
-def add_list_item(doc, text):
+def add_list_item(doc, text, index=0):
     par = doc.add_paragraph()
-    legacy.para_format(par.paragraph_format, before=0, after=3, left=1.1, first=-0.55)
+    legacy.para_format(par.paragraph_format, before=0, after=4, left=1.15, first=-0.6)
+    par.paragraph_format.right_indent = Cm(0.1)
     par.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
     par.paragraph_format.line_spacing = 1.04
-    par.paragraph_format.tab_stops.add_tab_stop(Cm(1.1))
+    par.paragraph_format.tab_stops.add_tab_stop(Cm(1.15))
+    if index % 2 == 1:
+        shade_paragraph(par, PALE_BLUE_2)
     marker = par.add_run("–\t")
     marker.bold = True
-    add_rich(par, text)
+    set_color(marker, ACCENT)
+    add_rich(par, text, list_lead=True)
     return par
 
 
@@ -329,37 +449,55 @@ def add_text_block(doc, text):
         if parsed:
             stem, items = parsed
             add_list_stem(doc, stem)
-            for item in items:
-                add_list_item(doc, item)
+            for index, item in enumerate(items):
+                add_list_item(doc, item, index)
+            i += 1
+            first_in_block = False
+            continue
+        if is_definition(sentences[i]):
+            add_normal(doc, sentences[i], definition=True, lead_bold=True)
             i += 1
             first_in_block = False
             continue
         chunk = sentences[i]
         i += 1
-        while i < len(sentences) and not split_enumeration(sentences[i]):
+        while i < len(sentences) and not split_enumeration(sentences[i]) and not is_definition(sentences[i]):
             if len(chunk) >= 360 and len(chunk) + 1 + len(sentences[i]) > 820:
                 break
             chunk += " " + sentences[i]
             i += 1
-        add_normal(doc, chunk, definition=is_definition(chunk), lead_bold=first_in_block)
+        add_normal(doc, chunk, definition=False, lead_bold=first_in_block)
         first_in_block = False
 
 
 def add_body(doc, text):
+    section_number = 0
     for kind, value in source_blocks(text):
         if kind == "heading":
-            add_section_heading(doc, value)
+            section_number += 1
+            add_section_heading(doc, value, number=section_number)
         else:
             add_text_block(doc, value)
 
 
-def add_section_heading(doc, text):
+def add_section_heading(doc, text, number=None):
     par = doc.add_paragraph(style="Heading 2")
     par.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
-    legacy.add_runs(par, text)
-    for run in par.runs:
-        run.underline = True
-    legacy.border(par, "bottom", size=4, space=3, color="808080")
+    par.paragraph_format.left_indent = Cm(0.2)
+    par.paragraph_format.right_indent = Cm(0.15)
+    par.paragraph_format.space_before = Pt(12)
+    par.paragraph_format.space_after = Pt(6)
+    par.paragraph_format.keep_with_next = True
+    shade_paragraph(par, PALE_BLUE)
+    legacy.border(par, "left", size=20, space=6, color=ACCENT)
+    legacy.border(par, "bottom", size=5, space=4, color="B4C6E7")
+    if number is not None:
+        number_run = par.add_run(f"{number}. ")
+        number_run.bold = True
+        set_color(number_run, ACCENT)
+    title_run = par.add_run(legacy.typo(text))
+    title_run.bold = True
+    set_color(title_run, NAVY)
     return par
 
 
@@ -367,13 +505,21 @@ def add_question_heading(doc, number, title):
     par = doc.add_paragraph(style="Heading 1")
     par.paragraph_format.page_break_before = False
     par.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
-    par.paragraph_format.space_after = legacy.Pt(10)
+    par.paragraph_format.left_indent = Cm(0.25)
+    par.paragraph_format.right_indent = Cm(0.2)
+    par.paragraph_format.space_before = Pt(0)
+    par.paragraph_format.space_after = Pt(12)
+    par.paragraph_format.keep_with_next = True
+    shade_paragraph(par, NAVY)
+    legacy.border(par, ("left", "bottom"), size=18, space=6, color=GOLD)
     number_run = par.add_run(legacy.typo(f"Вопрос {number}. "))
     number_run.bold = True
-    number_run.underline = True
+    number_run.font.size = Pt(16)
+    set_color(number_run, WHITE)
     title_run = par.add_run(legacy.typo(title))
     title_run.bold = True
-    legacy.border(par, "bottom", size=8, space=5, color="000000")
+    title_run.font.size = Pt(15)
+    set_color(title_run, WHITE)
     legacy.bookmark(par, f"q{number:03d}", number)
     return par
 
@@ -415,10 +561,15 @@ def build(code, numbers=None, out=None):
     title = doc.add_paragraph(style="Title")
     title.alignment = WD_ALIGN_PARAGRAPH.CENTER
     legacy.add_runs(title, TITLES[code])
+    for run in title.runs:
+        set_color(run, NAVY)
+    legacy.border(title, "bottom", size=12, space=7, color=GOLD)
     subtitle = doc.add_paragraph()
     subtitle.alignment = WD_ALIGN_PARAGRAPH.CENTER
     legacy.para_format(subtitle.paragraph_format, after=18, first=0)
     legacy.add_runs(subtitle, "//" + ("Пилотные ответы" if len(numbers) < 10 else "Ответы на вопросы") + "//")
+    for run in subtitle.runs:
+        set_color(run, ACCENT)
 
     toc_head = add_section_heading(doc, "Содержание")
     toc_head.alignment = WD_ALIGN_PARAGRAPH.CENTER

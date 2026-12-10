@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Сборка единого DOCX: 149 ответов в оптимально перемешанном порядке.
+"""Сборка единого DOCX: 149 полных ответов в перемешанном порядке.
 
 Исходные номера вопросов сохраняются, а их позиции определяются файлом
-shuffle_plan_149.json. Содержание, источники и оформление совпадают с Markdown.
+shuffle_plan_149.json. В пользовательский документ включаются только вопросы
+и полные тексты ответов; внутренние Markdown-файлы со списками источников
+используются для проверки происхождения материалов, но в DOCX не выводятся.
 """
 from pathlib import Path
 import importlib.util
@@ -52,7 +54,7 @@ def build():
     legacy.prepare(doc)
     legacy.style_fonts(doc.styles['Title'], 18, bold=True)
     doc.core_properties.title = 'Административная деятельность полиции. Ответы на вопросы 1–149'
-    doc.core_properties.subject = '149 ответов в перемешанном порядке; источники — материалы репозитория'
+    doc.core_properties.subject = '149 полных ответов в перемешанном порядке; без списков источников в тексте'
     doc.core_properties.language = 'ru-RU'
     doc.core_properties.author = ''
 
@@ -82,7 +84,7 @@ def build():
     note2 = doc.add_paragraph()
     note2.alignment = WD_ALIGN_PARAGRAPH.CENTER
     legacy.para_format(note2.paragraph_format, after=18, first=0)
-    run = note2.add_run('Номера вопросов сохранены · источники указаны после каждого ответа')
+    run = note2.add_run('Номера вопросов сохранены · полные ответы без списков источников')
     run.italic = True
     run.font.size = Pt(11)
     style.set_color(run, style.GRAY)
@@ -98,7 +100,7 @@ def build():
         if position:
             doc.add_page_break()
         style.add_question_heading(doc, n, questions[n])
-        blocks, groups = base.parse_markdown(files[n], questions[n], n)
+        blocks, _groups = base.parse_markdown(files[n], questions[n], n)
         section_no = 0
         for kind, value in blocks:
             if kind == 'heading':
@@ -108,7 +110,6 @@ def build():
                 style.add_list_item(doc, value)
             else:
                 style.add_text_block(doc, value)
-        base.add_sources(doc, groups)
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     doc.save(OUT)

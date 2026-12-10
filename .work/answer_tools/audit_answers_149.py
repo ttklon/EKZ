@@ -3,7 +3,8 @@
 
 Проверяются файловый состав, репозиторное происхождение источников, сохранность
 архивного текста 122–149 после чистки, отсутствие шаблонов и внешних ссылок,
-тематическое перемешивание, а также полное соответствие DOCX и Markdown.
+тематическое перемешивание, полное соответствие DOCX основным текстам Markdown
+и отсутствие списков источников в пользовательском документе.
 """
 from pathlib import Path
 from zipfile import ZipFile
@@ -169,7 +170,7 @@ def main():
         }
         if len(headings) < 2:
             errors.append((n, 'too few sections', len(headings)))
-        md_tokens[n] = words(body + '\nИсточники\n' + sources)
+        md_tokens[n] = words(body)
         source_sets[n] = paths
 
     pilot = pilot_bounds()
@@ -234,6 +235,7 @@ def main():
         errors.append(('archive-reproduction', repr(exc)))
 
     docx_info = {}
+    reading_info = None
     if not DOCX.is_file():
         errors.append(('docx', 'missing'))
     else:
@@ -265,8 +267,11 @@ def main():
         anchors = [x.get(qn('w:anchor')) for x in doc.element.body.iter(qn('w:hyperlink'))]
         if [a for a in anchors if a] != [f'q{n:03d}' for n in order]:
             errors.append(('docx', 'toc links order/count', len([a for a in anchors if a])))
-        if sum(1 for p in paragraphs if p.style.name == 'Heading 2' and p.text.strip() == 'Источники') != 149:
-            errors.append(('docx', 'source headings'))
+        if any(p.style.name == 'Heading 2' and p.text.strip() in {'Источники', 'Использованные источники'}
+               for p in paragraphs):
+            errors.append(('docx', 'source headings still present'))
+        if any('Файл репозитория:' in p.text for p in paragraphs):
+            errors.append(('docx', 'source repository listings still present'))
 
         groups = {}
         current = None
@@ -291,12 +296,31 @@ def main():
                     'docx_words': len(actual),
                     'md_words': len(expected),
                 }))
-            docx_answer_text = '\n'.join(groups.get(n, []))
-            normalized_docx = re.sub(r'\s+', ' ', docx_answer_text.replace('\xa0', ' '))
-            for source_path in source_sets[n]:
-                normalized_path = re.sub(r'\s+', ' ', source_path.replace('\xa0', ' '))
-                if normalized_path not in normalized_docx:
-                    errors.append((n, 'source path absent in docx', source_path))
+        answer_reading_words = sum(
+            len(re.findall(r'\b\w+[\w-]*\b', '\n'.join(groups.get(n, [])), re.U))
+            for n in range(1, 150)
+        )
+        question_heading_words = sum(
+            len(re.findall(r'\b\w+[\w-]*\b', paragraph.text, re.U))
+            for paragraph in heads
+        )
+        reading_words = answer_reading_words + question_heading_words
+        reading_minutes = reading_words / 100
+        reading_hours = int(reading_minutes // 60)
+        reading_remaining_minutes = reading_minutes - reading_hours * 60
+        reading_whole_minutes = int(reading_remaining_minutes)
+        reading_seconds = round((reading_remaining_minutes - reading_whole_minutes) * 60)
+        reading_info = {
+            'words': reading_words,
+            'answer_words': answer_reading_words,
+            'question_heading_words': question_heading_words,
+            'words_per_minute': 100,
+            'minutes': reading_minutes,
+            'hours': reading_minutes / 60,
+            'duration': f'{reading_hours} ч {reading_whole_minutes:02d} мин {reading_seconds:02d} с',
+            'scope': 'заголовки 149 вопросов, полные ответы, подзаголовки и их нумерация; без содержания и колонтитулов',
+            'token_rule': 'числа считаются словами, дефисные слова — одним словом; Markdown-разметка не учитывается',
+        }
 
         with ZipFile(DOCX) as archive:
             bad = archive.testzip()
@@ -325,7 +349,8 @@ def main():
             'toc_links': len([a for a in anchors if a]),
             'bookmarks': len(qbookmarks),
             'source_sections': sum(
-                1 for p in paragraphs if p.style.name == 'Heading 2' and p.text.strip() == 'Источники'),
+                1 for p in paragraphs
+                if p.style.name == 'Heading 2' and p.text.strip() in {'Источники', 'Использованные источники'}),
         }
 
     chars = [v['chars'] for v in stats.values()]
@@ -370,6 +395,7 @@ def main():
             'gaps_by_block': gaps_by_block,
         },
         'docx': docx_info,
+        'reading': reading_info,
         'min_answers': {
             n: stats[n] for n, _ in sorted(stats.items(), key=lambda item: item[1]['chars'])[:5]
         },

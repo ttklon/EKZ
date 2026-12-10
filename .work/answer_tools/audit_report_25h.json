@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "errors": [],
+  "questions_in_list": 149,
+  "answers_markdown": 149,
+  "answers_docx": 149,
+  "source_md_files_preserved": 149,
+  "reading": {
+    "words": 149729,
+    "answer_words": 147708,
+    "question_heading_words": 2021,
+    "words_per_minute": 100,
+    "minutes": 1497.29,
+    "hours": 24.954833333333333,
+    "duration": "24 ч 57 мин 17 с",
+    "limit_words": 150000,
+    "within_25_hours": true,
+    "scope": "заголовки 149 вопросов, сокращённые ответы, подзаголовки и их нумерация; без содержания и колонтитулов"
+  },
+  "retention": {
+    "unique_numbers_pct": 78.23,
+    "unique_legal_refs_pct": 76.57,
+    "note": "Доля уникальных чисел и нормативных ссылок исходных ответов, сохранённых в сокращённой редакции"
+  },
+  "docx": {
+    "path": "Административная деятельность полиции/3. Ответы на вопросы/Административная деятельность полиции. Ответы на вопросы 1–149.docx",
+    "bytes": 683833,
+    "sha256": "503a3e3ed4b51b1aa5b5af6b1ca101f143b4d1b79c6a587717d927045c85906f",
+    "paragraphs": 9336,
+    "questions": 149,
+    "toc_links": 149,
+    "bookmarks": 149,
+    "source_sections": 0
+  },
+  "shuffle": {
+    "blocks": 27,
+    "adjacent_same_block": 0,
+    "min_position_gap": 13
+  },
+  "word_stats": {
+    "original_total": 259283,
+    "concise_total": 146002
+  }
+}

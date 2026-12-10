@@ -1,0 +1,1054 @@
+{
+  "target_total": 150000,
+  "fixed_total": 10647,
+  "source_text_words": 252363,
+  "ratio": 0.566,
+  "answers": {
+    "1": {
+      "source_words": 1807,
+      "concise_words": 1105,
+      "sections": 8,
+      "source_facts": 147,
+      "kept_facts": 112
+    },
+    "2": {
+      "source_words": 1829,
+      "concise_words": 1043,
+      "sections": 5,
+      "source_facts": 129,
+      "kept_facts": 100
+    },
+    "3": {
+      "source_words": 2214,
+      "concise_words": 1221,
+      "sections": 9,
+      "source_facts": 171,
+      "kept_facts": 124
+    },
+    "4": {
+      "source_words": 1915,
+      "concise_words": 1132,
+      "sections": 8,
+      "source_facts": 172,
+      "kept_facts": 136
+    },
+    "5": {
+      "source_words": 1028,
+      "concise_words": 562,
+      "sections": 4,
+      "source_facts": 94,
+      "kept_facts": 70
+    },
+    "6": {
+      "source_words": 1621,
+      "concise_words": 1025,
+      "sections": 9,
+      "source_facts": 144,
+      "kept_facts": 114
+    },
+    "7": {
+      "source_words": 1587,
+      "concise_words": 896,
+      "sections": 7,
+      "source_facts": 126,
+      "kept_facts": 110
+    },
+    "8": {
+      "source_words": 1897,
+      "concise_words": 1071,
+      "sections": 6,
+      "source_facts": 152,
+      "kept_facts": 125
+    },
+    "9": {
+      "source_words": 1888,
+      "concise_words": 1100,
+      "sections": 5,
+      "source_facts": 151,
+      "kept_facts": 127
+    },
+    "10": {
+      "source_words": 1629,
+      "concise_words": 965,
+      "sections": 7,
+      "source_facts": 134,
+      "kept_facts": 116
+    },
+    "11": {
+      "source_words": 1700,
+      "concise_words": 992,
+      "sections": 8,
+      "source_facts": 123,
+      "kept_facts": 94
+    },
+    "12": {
+      "source_words": 1660,
+      "concise_words": 943,
+      "sections": 11,
+      "source_facts": 154,
+      "kept_facts": 119
+    },
+    "13": {
+      "source_words": 1857,
+      "concise_words": 1104,
+      "sections": 8,
+      "source_facts": 147,
+      "kept_facts": 129
+    },
+    "14": {
+      "source_words": 1627,
+      "concise_words": 1006,
+      "sections": 12,
+      "source_facts": 118,
+      "kept_facts": 95
+    },
+    "15": {
+      "source_words": 1708,
+      "concise_words": 984,
+      "sections": 9,
+      "source_facts": 156,
+      "kept_facts": 129
+    },
+    "16": {
+      "source_words": 1724,
+      "concise_words": 1006,
+      "sections": 7,
+      "source_facts": 137,
+      "kept_facts": 112
+    },
+    "17": {
+      "source_words": 1849,
+      "concise_words": 1067,
+      "sections": 7,
+      "source_facts": 158,
+      "kept_facts": 121
+    },
+    "18": {
+      "source_words": 1779,
+      "concise_words": 1022,
+      "sections": 7,
+      "source_facts": 167,
+      "kept_facts": 134
+    },
+    "19": {
+      "source_words": 1671,
+      "concise_words": 1076,
+      "sections": 10,
+      "source_facts": 140,
+      "kept_facts": 115
+    },
+    "20": {
+      "source_words": 1710,
+      "concise_words": 1088,
+      "sections": 10,
+      "source_facts": 152,
+      "kept_facts": 113
+    },
+    "21": {
+      "source_words": 1740,
+      "concise_words": 994,
+      "sections": 10,
+      "source_facts": 160,
+      "kept_facts": 116
+    },
+    "22": {
+      "source_words": 1619,
+      "concise_words": 991,
+      "sections": 11,
+      "source_facts": 137,
+      "kept_facts": 114
+    },
+    "23": {
+      "source_words": 1649,
+      "concise_words": 986,
+      "sections": 9,
+      "source_facts": 163,
+      "kept_facts": 132
+    },
+    "24": {
+      "source_words": 1689,
+      "concise_words": 979,
+      "sections": 11,
+      "source_facts": 166,
+      "kept_facts": 138
+    },
+    "25": {
+      "source_words": 1782,
+      "concise_words": 1116,
+      "sections": 14,
+      "source_facts": 167,
+      "kept_facts": 125
+    },
+    "26": {
+      "source_words": 1688,
+      "concise_words": 1052,
+      "sections": 12,
+      "source_facts": 146,
+      "kept_facts": 118
+    },
+    "27": {
+      "source_words": 1782,
+      "concise_words": 1081,
+      "sections": 10,
+      "source_facts": 160,
+      "kept_facts": 139
+    },
+    "28": {
+      "source_words": 968,
+      "concise_words": 579,
+      "sections": 6,
+      "source_facts": 66,
+      "kept_facts": 57
+    },
+    "29": {
+      "source_words": 1362,
+      "concise_words": 777,
+      "sections": 3,
+      "source_facts": 117,
+      "kept_facts": 97
+    },
+    "30": {
+      "source_words": 2023,
+      "concise_words": 1147,
+      "sections": 12,
+      "source_facts": 156,
+      "kept_facts": 132
+    },
+    "31": {
+      "source_words": 1816,
+      "concise_words": 1017,
+      "sections": 12,
+      "source_facts": 127,
+      "kept_facts": 96
+    },
+    "32": {
+      "source_words": 1822,
+      "concise_words": 1082,
+      "sections": 13,
+      "source_facts": 127,
+      "kept_facts": 113
+    },
+    "33": {
+      "source_words": 1780,
+      "concise_words": 965,
+      "sections": 10,
+      "source_facts": 137,
+      "kept_facts": 113
+    },
+    "34": {
+      "source_words": 1840,
+      "concise_words": 1047,
+      "sections": 9,
+      "source_facts": 188,
+      "kept_facts": 147
+    },
+    "35": {
+      "source_words": 1635,
+      "concise_words": 901,
+      "sections": 9,
+      "source_facts": 121,
+      "kept_facts": 103
+    },
+    "36": {
+      "source_words": 1701,
+      "concise_words": 1085,
+      "sections": 11,
+      "source_facts": 127,
+      "kept_facts": 114
+    },
+    "37": {
+      "source_words": 1583,
+      "concise_words": 970,
+      "sections": 11,
+      "source_facts": 122,
+      "kept_facts": 114
+    },
+    "38": {
+      "source_words": 1755,
+      "concise_words": 1054,
+      "sections": 11,
+      "source_facts": 118,
+      "kept_facts": 108
+    },
+    "39": {
+      "source_words": 1616,
+      "concise_words": 1019,
+      "sections": 10,
+      "source_facts": 128,
+      "kept_facts": 119
+    },
+    "40": {
+      "source_words": 1736,
+      "concise_words": 1001,
+      "sections": 10,
+      "source_facts": 129,
+      "kept_facts": 112
+    },
+    "41": {
+      "source_words": 1782,
+      "concise_words": 1050,
+      "sections": 9,
+      "source_facts": 135,
+      "kept_facts": 111
+    },
+    "42": {
+      "source_words": 1661,
+      "concise_words": 894,
+      "sections": 10,
+      "source_facts": 115,
+      "kept_facts": 98
+    },
+    "43": {
+      "source_words": 1701,
+      "concise_words": 1008,
+      "sections": 9,
+      "source_facts": 118,
+      "kept_facts": 105
+    },
+    "44": {
+      "source_words": 1655,
+      "concise_words": 920,
+      "sections": 9,
+      "source_facts": 139,
+      "kept_facts": 121
+    },
+    "45": {
+      "source_words": 1644,
+      "concise_words": 978,
+      "sections": 12,
+      "source_facts": 133,
+      "kept_facts": 117
+    },
+    "46": {
+      "source_words": 1635,
+      "concise_words": 904,
+      "sections": 11,
+      "source_facts": 198,
+      "kept_facts": 149
+    },
+    "47": {
+      "source_words": 1536,
+      "concise_words": 873,
+      "sections": 12,
+      "source_facts": 154,
+      "kept_facts": 130
+    },
+    "48": {
+      "source_words": 1614,
+      "concise_words": 914,
+      "sections": 12,
+      "source_facts": 148,
+      "kept_facts": 116
+    },
+    "49": {
+      "source_words": 1655,
+      "concise_words": 963,
+      "sections": 13,
+      "source_facts": 187,
+      "kept_facts": 153
+    },
+    "50": {
+      "source_words": 1616,
+      "concise_words": 915,
+      "sections": 9,
+      "source_facts": 200,
+      "kept_facts": 158
+    },
+    "51": {
+      "source_words": 1734,
+      "concise_words": 1038,
+      "sections": 10,
+      "source_facts": 172,
+      "kept_facts": 144
+    },
+    "52": {
+      "source_words": 1815,
+      "concise_words": 1000,
+      "sections": 9,
+      "source_facts": 147,
+      "kept_facts": 121
+    },
+    "53": {
+      "source_words": 1553,
+      "concise_words": 951,
+      "sections": 10,
+      "source_facts": 135,
+      "kept_facts": 114
+    },
+    "54": {
+      "source_words": 1550,
+      "concise_words": 936,
+      "sections": 12,
+      "source_facts": 171,
+      "kept_facts": 133
+    },
+    "55": {
+      "source_words": 1623,
+      "concise_words": 929,
+      "sections": 11,
+      "source_facts": 172,
+      "kept_facts": 138
+    },
+    "56": {
+      "source_words": 1215,
+      "concise_words": 688,
+      "sections": 3,
+      "source_facts": 173,
+      "kept_facts": 118
+    },
+    "57": {
+      "source_words": 1629,
+      "concise_words": 986,
+      "sections": 15,
+      "source_facts": 165,
+      "kept_facts": 134
+    },
+    "58": {
+      "source_words": 1590,
+      "concise_words": 961,
+      "sections": 12,
+      "source_facts": 215,
+      "kept_facts": 168
+    },
+    "59": {
+      "source_words": 1976,
+      "concise_words": 1108,
+      "sections": 10,
+      "source_facts": 188,
+      "kept_facts": 147
+    },
+    "60": {
+      "source_words": 2028,
+      "concise_words": 1191,
+      "sections": 13,
+      "source_facts": 161,
+      "kept_facts": 128
+    },
+    "61": {
+      "source_words": 1877,
+      "concise_words": 1123,
+      "sections": 10,
+      "source_facts": 177,
+      "kept_facts": 142
+    },
+    "62": {
+      "source_words": 1607,
+      "concise_words": 964,
+      "sections": 11,
+      "source_facts": 144,
+      "kept_facts": 126
+    },
+    "63": {
+      "source_words": 1905,
+      "concise_words": 1149,
+      "sections": 11,
+      "source_facts": 203,
+      "kept_facts": 176
+    },
+    "64": {
+      "source_words": 1587,
+      "concise_words": 927,
+      "sections": 10,
+      "source_facts": 134,
+      "kept_facts": 121
+    },
+    "65": {
+      "source_words": 1925,
+      "concise_words": 1107,
+      "sections": 11,
+      "source_facts": 154,
+      "kept_facts": 133
+    },
+    "66": {
+      "source_words": 1526,
+      "concise_words": 893,
+      "sections": 9,
+      "source_facts": 150,
+      "kept_facts": 129
+    },
+    "67": {
+      "source_words": 1594,
+      "concise_words": 937,
+      "sections": 9,
+      "source_facts": 124,
+      "kept_facts": 109
+    },
+    "68": {
+      "source_words": 1598,
+      "concise_words": 1019,
+      "sections": 10,
+      "source_facts": 139,
+      "kept_facts": 122
+    },
+    "69": {
+      "source_words": 1895,
+      "concise_words": 1113,
+      "sections": 11,
+      "source_facts": 198,
+      "kept_facts": 162
+    },
+    "70": {
+      "source_words": 1626,
+      "concise_words": 937,
+      "sections": 9,
+      "source_facts": 143,
+      "kept_facts": 121
+    },
+    "71": {
+      "source_words": 1599,
+      "concise_words": 991,
+      "sections": 10,
+      "source_facts": 172,
+      "kept_facts": 129
+    },
+    "72": {
+      "source_words": 1751,
+      "concise_words": 1047,
+      "sections": 11,
+      "source_facts": 148,
+      "kept_facts": 131
+    },
+    "73": {
+      "source_words": 1565,
+      "concise_words": 910,
+      "sections": 10,
+      "source_facts": 161,
+      "kept_facts": 138
+    },
+    "74": {
+      "source_words": 1489,
+      "concise_words": 935,
+      "sections": 12,
+      "source_facts": 136,
+      "kept_facts": 116
+    },
+    "75": {
+      "source_words": 1992,
+      "concise_words": 1234,
+      "sections": 11,
+      "source_facts": 156,
+      "kept_facts": 143
+    },
+    "76": {
+      "source_words": 1568,
+      "concise_words": 913,
+      "sections": 11,
+      "source_facts": 138,
+      "kept_facts": 112
+    },
+    "77": {
+      "source_words": 1502,
+      "concise_words": 873,
+      "sections": 13,
+      "source_facts": 148,
+      "kept_facts": 115
+    },
+    "78": {
+      "source_words": 1486,
+      "concise_words": 938,
+      "sections": 11,
+      "source_facts": 124,
+      "kept_facts": 110
+    },
+    "79": {
+      "source_words": 1757,
+      "concise_words": 1011,
+      "sections": 9,
+      "source_facts": 146,
+      "kept_facts": 116
+    },
+    "80": {
+      "source_words": 1546,
+      "concise_words": 877,
+      "sections": 11,
+      "source_facts": 155,
+      "kept_facts": 122
+    },
+    "81": {
+      "source_words": 1505,
+      "concise_words": 851,
+      "sections": 11,
+      "source_facts": 171,
+      "kept_facts": 133
+    },
+    "82": {
+      "source_words": 1921,
+      "concise_words": 1081,
+      "sections": 10,
+      "source_facts": 173,
+      "kept_facts": 137
+    },
+    "83": {
+      "source_words": 1525,
+      "concise_words": 860,
+      "sections": 12,
+      "source_facts": 165,
+      "kept_facts": 119
+    },
+    "84": {
+      "source_words": 1536,
+      "concise_words": 855,
+      "sections": 12,
+      "source_facts": 209,
+      "kept_facts": 167
+    },
+    "85": {
+      "source_words": 1571,
+      "concise_words": 868,
+      "sections": 14,
+      "source_facts": 159,
+      "kept_facts": 120
+    },
+    "86": {
+      "source_words": 1555,
+      "concise_words": 962,
+      "sections": 14,
+      "source_facts": 235,
+      "kept_facts": 185
+    },
+    "87": {
+      "source_words": 1607,
+      "concise_words": 952,
+      "sections": 13,
+      "source_facts": 174,
+      "kept_facts": 145
+    },
+    "88": {
+      "source_words": 1681,
+      "concise_words": 943,
+      "sections": 14,
+      "source_facts": 211,
+      "kept_facts": 154
+    },
+    "89": {
+      "source_words": 1477,
+      "concise_words": 910,
+      "sections": 15,
+      "source_facts": 99,
+      "kept_facts": 90
+    },
+    "90": {
+      "source_words": 1480,
+      "concise_words": 920,
+      "sections": 15,
+      "source_facts": 143,
+      "kept_facts": 130
+    },
+    "91": {
+      "source_words": 1530,
+      "concise_words": 820,
+      "sections": 12,
+      "source_facts": 136,
+      "kept_facts": 117
+    },
+    "92": {
+      "source_words": 1581,
+      "concise_words": 890,
+      "sections": 12,
+      "source_facts": 164,
+      "kept_facts": 122
+    },
+    "93": {
+      "source_words": 1533,
+      "concise_words": 852,
+      "sections": 12,
+      "source_facts": 149,
+      "kept_facts": 123
+    },
+    "94": {
+      "source_words": 1582,
+      "concise_words": 875,
+      "sections": 11,
+      "source_facts": 159,
+      "kept_facts": 127
+    },
+    "95": {
+      "source_words": 1527,
+      "concise_words": 864,
+      "sections": 12,
+      "source_facts": 198,
+      "kept_facts": 132
+    },
+    "96": {
+      "source_words": 1445,
+      "concise_words": 920,
+      "sections": 12,
+      "source_facts": 147,
+      "kept_facts": 123
+    },
+    "97": {
+      "source_words": 1477,
+      "concise_words": 840,
+      "sections": 11,
+      "source_facts": 163,
+      "kept_facts": 118
+    },
+    "98": {
+      "source_words": 1569,
+      "concise_words": 896,
+      "sections": 12,
+      "source_facts": 168,
+      "kept_facts": 134
+    },
+    "99": {
+      "source_words": 1402,
+      "concise_words": 787,
+      "sections": 11,
+      "source_facts": 137,
+      "kept_facts": 117
+    },
+    "100": {
+      "source_words": 1351,
+      "concise_words": 718,
+      "sections": 3,
+      "source_facts": 90,
+      "kept_facts": 66
+    },
+    "101": {
+      "source_words": 1402,
+      "concise_words": 909,
+      "sections": 15,
+      "source_facts": 134,
+      "kept_facts": 113
+    },
+    "102": {
+      "source_words": 1461,
+      "concise_words": 895,
+      "sections": 14,
+      "source_facts": 221,
+      "kept_facts": 184
+    },
+    "103": {
+      "source_words": 1480,
+      "concise_words": 880,
+      "sections": 16,
+      "source_facts": 178,
+      "kept_facts": 140
+    },
+    "104": {
+      "source_words": 1481,
+      "concise_words": 868,
+      "sections": 15,
+      "source_facts": 193,
+      "kept_facts": 152
+    },
+    "105": {
+      "source_words": 1511,
+      "concise_words": 888,
+      "sections": 14,
+      "source_facts": 161,
+      "kept_facts": 135
+    },
+    "106": {
+      "source_words": 1598,
+      "concise_words": 964,
+      "sections": 14,
+      "source_facts": 180,
+      "kept_facts": 133
+    },
+    "107": {
+      "source_words": 1576,
+      "concise_words": 975,
+      "sections": 14,
+      "source_facts": 132,
+      "kept_facts": 115
+    },
+    "108": {
+      "source_words": 1478,
+      "concise_words": 873,
+      "sections": 14,
+      "source_facts": 144,
+      "kept_facts": 121
+    },
+    "109": {
+      "source_words": 1426,
+      "concise_words": 856,
+      "sections": 13,
+      "source_facts": 192,
+      "kept_facts": 144
+    },
+    "110": {
+      "source_words": 1457,
+      "concise_words": 865,
+      "sections": 14,
+      "source_facts": 160,
+      "kept_facts": 132
+    },
+    "111": {
+      "source_words": 1601,
+      "concise_words": 992,
+      "sections": 13,
+      "source_facts": 157,
+      "kept_facts": 130
+    },
+    "112": {
+      "source_words": 1449,
+      "concise_words": 849,
+      "sections": 16,
+      "source_facts": 132,
+      "kept_facts": 111
+    },
+    "113": {
+      "source_words": 1562,
+      "concise_words": 859,
+      "sections": 13,
+      "source_facts": 172,
+      "kept_facts": 120
+    },
+    "114": {
+      "source_words": 1505,
+      "concise_words": 853,
+      "sections": 15,
+      "source_facts": 160,
+      "kept_facts": 137
+    },
+    "115": {
+      "source_words": 1502,
+      "concise_words": 948,
+      "sections": 13,
+      "source_facts": 150,
+      "kept_facts": 129
+    },
+    "116": {
+      "source_words": 1537,
+      "concise_words": 869,
+      "sections": 14,
+      "source_facts": 205,
+      "kept_facts": 169
+    },
+    "117": {
+      "source_words": 1774,
+      "concise_words": 977,
+      "sections": 14,
+      "source_facts": 197,
+      "kept_facts": 159
+    },
+    "118": {
+      "source_words": 1566,
+      "concise_words": 945,
+      "sections": 15,
+      "source_facts": 150,
+      "kept_facts": 126
+    },
+    "119": {
+      "source_words": 2173,
+      "concise_words": 1273,
+      "sections": 15,
+      "source_facts": 237,
+      "kept_facts": 192
+    },
+    "120": {
+      "source_words": 2057,
+      "concise_words": 1217,
+      "sections": 15,
+      "source_facts": 223,
+      "kept_facts": 186
+    },
+    "121": {
+      "source_words": 1601,
+      "concise_words": 953,
+      "sections": 14,
+      "source_facts": 220,
+      "kept_facts": 178
+    },
+    "122": {
+      "source_words": 1778,
+      "concise_words": 1004,
+      "sections": 14,
+      "source_facts": 205,
+      "kept_facts": 167
+    },
+    "123": {
+      "source_words": 1703,
+      "concise_words": 968,
+      "sections": 14,
+      "source_facts": 219,
+      "kept_facts": 168
+    },
+    "124": {
+      "source_words": 2104,
+      "concise_words": 1186,
+      "sections": 14,
+      "source_facts": 262,
+      "kept_facts": 208
+    },
+    "125": {
+      "source_words": 2067,
+      "concise_words": 1214,
+      "sections": 15,
+      "source_facts": 279,
+      "kept_facts": 230
+    },
+    "126": {
+      "source_words": 1844,
+      "concise_words": 1022,
+      "sections": 14,
+      "source_facts": 252,
+      "kept_facts": 178
+    },
+    "127": {
+      "source_words": 1785,
+      "concise_words": 1079,
+      "sections": 15,
+      "source_facts": 222,
+      "kept_facts": 184
+    },
+    "128": {
+      "source_words": 1791,
+      "concise_words": 1066,
+      "sections": 14,
+      "source_facts": 216,
+      "kept_facts": 178
+    },
+    "129": {
+      "source_words": 1570,
+      "concise_words": 970,
+      "sections": 13,
+      "source_facts": 193,
+      "kept_facts": 166
+    },
+    "130": {
+      "source_words": 1736,
+      "concise_words": 1015,
+      "sections": 14,
+      "source_facts": 213,
+      "kept_facts": 167
+    },
+    "131": {
+      "source_words": 1934,
+      "concise_words": 1126,
+      "sections": 13,
+      "source_facts": 220,
+      "kept_facts": 173
+    },
+    "132": {
+      "source_words": 1707,
+      "concise_words": 1022,
+      "sections": 14,
+      "source_facts": 214,
+      "kept_facts": 175
+    },
+    "133": {
+      "source_words": 1711,
+      "concise_words": 986,
+      "sections": 14,
+      "source_facts": 231,
+      "kept_facts": 184
+    },
+    "134": {
+      "source_words": 1818,
+      "concise_words": 1123,
+      "sections": 13,
+      "source_facts": 215,
+      "kept_facts": 174
+    },
+    "135": {
+      "source_words": 1628,
+      "concise_words": 936,
+      "sections": 12,
+      "source_facts": 207,
+      "kept_facts": 143
+    },
+    "136": {
+      "source_words": 1950,
+      "concise_words": 1084,
+      "sections": 13,
+      "source_facts": 210,
+      "kept_facts": 176
+    },
+    "137": {
+      "source_words": 1479,
+      "concise_words": 872,
+      "sections": 14,
+      "source_facts": 138,
+      "kept_facts": 120
+    },
+    "138": {
+      "source_words": 1741,
+      "concise_words": 1046,
+      "sections": 13,
+      "source_facts": 167,
+      "kept_facts": 139
+    },
+    "139": {
+      "source_words": 1554,
+      "concise_words": 941,
+      "sections": 14,
+      "source_facts": 165,
+      "kept_facts": 128
+    },
+    "140": {
+      "source_words": 1551,
+      "concise_words": 964,
+      "sections": 14,
+      "source_facts": 169,
+      "kept_facts": 141
+    },
+    "141": {
+      "source_words": 2282,
+      "concise_words": 1328,
+      "sections": 14,
+      "source_facts": 207,
+      "kept_facts": 155
+    },
+    "142": {
+      "source_words": 1606,
+      "concise_words": 914,
+      "sections": 12,
+      "source_facts": 144,
+      "kept_facts": 114
+    },
+    "143": {
+      "source_words": 1775,
+      "concise_words": 1036,
+      "sections": 12,
+      "source_facts": 177,
+      "kept_facts": 133
+    },
+    "144": {
+      "source_words": 2312,
+      "concise_words": 1376,
+      "sections": 14,
+      "source_facts": 192,
+      "kept_facts": 160
+    },
+    "145": {
+      "source_words": 2345,
+      "concise_words": 1341,
+      "sections": 16,
+      "source_facts": 198,
+      "kept_facts": 172
+    },
+    "146": {
+      "source_words": 2206,
+      "concise_words": 1253,
+      "sections": 14,
+      "source_facts": 183,
+      "kept_facts": 148
+    },
+    "147": {
+      "source_words": 2599,
+      "concise_words": 1524,
+      "sections": 14,
+      "source_facts": 225,
+      "kept_facts": 185
+    },
+    "148": {
+      "source_words": 2169,
+      "concise_words": 1334,
+      "sections": 15,
+      "source_facts": 194,
+      "kept_facts": 172
+    },
+    "149": {
+      "source_words": 2673,
+      "concise_words": 1565,
+      "sections": 15,
+      "source_facts": 273,
+      "kept_facts": 209
+    }
+  },
+  "concise_markdown_words": 148023,
+  "section_numbers": 1706,
+  "estimated_docx_words": 149729
+}

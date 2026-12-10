@@ -1,0 +1,115 @@
+{
+  "status": "PASS",
+  "errors": [],
+  "questions_in_list": 149,
+  "answers": 121,
+  "unique_source_files": 258,
+  "chars": {
+    "total": 1589797,
+    "min": 7928,
+    "median": 12930,
+    "max": 17961
+  },
+  "words": {
+    "total": 204558,
+    "min": 996,
+    "median": 1662,
+    "max": 2245
+  },
+  "sources": {
+    "total": 1103,
+    "min": 3,
+    "median": 8,
+    "max": 31
+  },
+  "pilot_chars": {
+    "100": 12197,
+    "5": 7900,
+    "56": 9159,
+    "29": 10557
+  },
+  "pilot_min_chars": 7900,
+  "docx": {
+    "path": "Административная деятельность полиции/3. Ответы на вопросы/Административная деятельность полиции. Ответы на вопросы 1–121.docx",
+    "bytes": 982305,
+    "sha256": "5d2ffcce15c4579e1db715815e18aa8d457275dfa0305baca8e00f18be298baa",
+    "paragraphs": 12829,
+    "questions": 121,
+    "toc_links": 121,
+    "bookmarks": 121
+  },
+  "min_answers": {
+    "5": {
+      "chars": 7928,
+      "words": 1049,
+      "headings": 4,
+      "sources": 8,
+      "law_sources": 6
+    },
+    "28": {
+      "chars": 8174,
+      "words": 996,
+      "headings": 6,
+      "sources": 4,
+      "law_sources": 1
+    },
+    "56": {
+      "chars": 9171,
+      "words": 1235,
+      "headings": 3,
+      "sources": 8,
+      "law_sources": 6
+    },
+    "29": {
+      "chars": 10525,
+      "words": 1369,
+      "headings": 3,
+      "sources": 10,
+      "law_sources": 8
+    },
+    "116": {
+      "chars": 10947,
+      "words": 1583,
+      "headings": 14,
+      "sources": 10,
+      "law_sources": 8
+    }
+  },
+  "max_answers": {
+    "3": {
+      "chars": 17961,
+      "words": 2245,
+      "headings": 9,
+      "sources": 13,
+      "law_sources": 11
+    },
+    "119": {
+      "chars": 16172,
+      "words": 2228,
+      "headings": 15,
+      "sources": 13,
+      "law_sources": 11
+    },
+    "79": {
+      "chars": 15668,
+      "words": 1799,
+      "headings": 9,
+      "sources": 8,
+      "law_sources": 6
+    },
+    "30": {
+      "chars": 15531,
+      "words": 2071,
+      "headings": 12,
+      "sources": 6,
+      "law_sources": 4
+    },
+    "9": {
+      "chars": 15488,
+      "words": 1906,
+      "headings": 5,
+      "sources": 13,
+      "law_sources": 11
+    }
+  }
+}

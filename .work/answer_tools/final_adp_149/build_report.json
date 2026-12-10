@@ -1,0 +1,1083 @@
+{
+  "output": "Административная деятельность полиции/3. Новые ответы/Административная деятельность полиции. Ответы на вопросы 1–149.docx",
+  "source": "answers/ (полные ответы)",
+  "action_questions": [
+    11,
+    20,
+    21,
+    23,
+    29,
+    30,
+    31,
+    32,
+    33,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    48,
+    49,
+    50,
+    51,
+    52,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    73,
+    74,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    119,
+    120,
+    121,
+    123,
+    126,
+    129,
+    130,
+    132,
+    133,
+    135,
+    141,
+    143,
+    144,
+    146,
+    147,
+    149
+  ],
+  "answers": {
+    "128": {
+      "headings": 14,
+      "paragraphs": 10,
+      "items": 91,
+      "removed_algorithm_sections": []
+    },
+    "24": {
+      "headings": 10,
+      "paragraphs": 23,
+      "items": 32,
+      "removed_algorithm_sections": [
+        {
+          "heading": "Последовательность мер на практической ситуации",
+          "blocks": 7,
+          "words": 101
+        }
+      ]
+    },
+    "68": {
+      "headings": 10,
+      "paragraphs": 28,
+      "items": 51,
+      "removed_algorithm_sections": []
+    },
+    "87": {
+      "headings": 13,
+      "paragraphs": 21,
+      "items": 45,
+      "removed_algorithm_sections": []
+    },
+    "109": {
+      "headings": 13,
+      "paragraphs": 12,
+      "items": 75,
+      "removed_algorithm_sections": []
+    },
+    "146": {
+      "headings": 14,
+      "paragraphs": 21,
+      "items": 76,
+      "removed_algorithm_sections": []
+    },
+    "59": {
+      "headings": 10,
+      "paragraphs": 32,
+      "items": 38,
+      "removed_algorithm_sections": []
+    },
+    "94": {
+      "headings": 11,
+      "paragraphs": 19,
+      "items": 64,
+      "removed_algorithm_sections": []
+    },
+    "7": {
+      "headings": 7,
+      "paragraphs": 26,
+      "items": 31,
+      "removed_algorithm_sections": []
+    },
+    "26": {
+      "headings": 12,
+      "paragraphs": 26,
+      "items": 35,
+      "removed_algorithm_sections": []
+    },
+    "11": {
+      "headings": 8,
+      "paragraphs": 24,
+      "items": 28,
+      "removed_algorithm_sections": []
+    },
+    "135": {
+      "headings": 12,
+      "paragraphs": 18,
+      "items": 69,
+      "removed_algorithm_sections": []
+    },
+    "39": {
+      "headings": 10,
+      "paragraphs": 17,
+      "items": 57,
+      "removed_algorithm_sections": []
+    },
+    "140": {
+      "headings": 13,
+      "paragraphs": 11,
+      "items": 53,
+      "removed_algorithm_sections": [
+        {
+          "heading": "Действия сотрудника полиции",
+          "blocks": 11,
+          "words": 169
+        }
+      ]
+    },
+    "133": {
+      "headings": 14,
+      "paragraphs": 20,
+      "items": 71,
+      "removed_algorithm_sections": []
+    },
+    "54": {
+      "headings": 12,
+      "paragraphs": 29,
+      "items": 49,
+      "removed_algorithm_sections": []
+    },
+    "79": {
+      "headings": 9,
+      "paragraphs": 30,
+      "items": 68,
+      "removed_algorithm_sections": []
+    },
+    "46": {
+      "headings": 11,
+      "paragraphs": 18,
+      "items": 62,
+      "removed_algorithm_sections": []
+    },
+    "116": {
+      "headings": 14,
+      "paragraphs": 11,
+      "items": 69,
+      "removed_algorithm_sections": []
+    },
+    "100": {
+      "headings": 3,
+      "paragraphs": 13,
+      "items": 0,
+      "removed_algorithm_sections": []
+    },
+    "144": {
+      "headings": 14,
+      "paragraphs": 17,
+      "items": 78,
+      "removed_algorithm_sections": []
+    },
+    "113": {
+      "headings": 13,
+      "paragraphs": 12,
+      "items": 84,
+      "removed_algorithm_sections": []
+    },
+    "3": {
+      "headings": 9,
+      "paragraphs": 26,
+      "items": 42,
+      "removed_algorithm_sections": []
+    },
+    "74": {
+      "headings": 12,
+      "paragraphs": 25,
+      "items": 57,
+      "removed_algorithm_sections": []
+    },
+    "25": {
+      "headings": 13,
+      "paragraphs": 14,
+      "items": 53,
+      "removed_algorithm_sections": [
+        {
+          "heading": "Алгоритм определения вида меры",
+          "blocks": 4,
+          "words": 51
+        }
+      ]
+    },
+    "63": {
+      "headings": 11,
+      "paragraphs": 38,
+      "items": 71,
+      "removed_algorithm_sections": []
+    },
+    "20": {
+      "headings": 10,
+      "paragraphs": 24,
+      "items": 28,
+      "removed_algorithm_sections": []
+    },
+    "40": {
+      "headings": 10,
+      "paragraphs": 25,
+      "items": 46,
+      "removed_algorithm_sections": []
+    },
+    "78": {
+      "headings": 11,
+      "paragraphs": 21,
+      "items": 60,
+      "removed_algorithm_sections": []
+    },
+    "84": {
+      "headings": 12,
+      "paragraphs": 16,
+      "items": 66,
+      "removed_algorithm_sections": []
+    },
+    "132": {
+      "headings": 14,
+      "paragraphs": 7,
+      "items": 84,
+      "removed_algorithm_sections": []
+    },
+    "16": {
+      "headings": 7,
+      "paragraphs": 28,
+      "items": 30,
+      "removed_algorithm_sections": []
+    },
+    "127": {
+      "headings": 15,
+      "paragraphs": 9,
+      "items": 85,
+      "removed_algorithm_sections": []
+    },
+    "96": {
+      "headings": 12,
+      "paragraphs": 12,
+      "items": 60,
+      "removed_algorithm_sections": []
+    },
+    "67": {
+      "headings": 9,
+      "paragraphs": 34,
+      "items": 64,
+      "removed_algorithm_sections": []
+    },
+    "48": {
+      "headings": 12,
+      "paragraphs": 21,
+      "items": 67,
+      "removed_algorithm_sections": []
+    },
+    "9": {
+      "headings": 5,
+      "paragraphs": 25,
+      "items": 14,
+      "removed_algorithm_sections": []
+    },
+    "136": {
+      "headings": 13,
+      "paragraphs": 13,
+      "items": 87,
+      "removed_algorithm_sections": []
+    },
+    "123": {
+      "headings": 14,
+      "paragraphs": 21,
+      "items": 79,
+      "removed_algorithm_sections": []
+    },
+    "28": {
+      "headings": 6,
+      "paragraphs": 10,
+      "items": 0,
+      "removed_algorithm_sections": []
+    },
+    "53": {
+      "headings": 10,
+      "paragraphs": 22,
+      "items": 50,
+      "removed_algorithm_sections": []
+    },
+    "125": {
+      "headings": 15,
+      "paragraphs": 20,
+      "items": 86,
+      "removed_algorithm_sections": []
+    },
+    "41": {
+      "headings": 9,
+      "paragraphs": 26,
+      "items": 47,
+      "removed_algorithm_sections": []
+    },
+    "80": {
+      "headings": 11,
+      "paragraphs": 24,
+      "items": 63,
+      "removed_algorithm_sections": []
+    },
+    "62": {
+      "headings": 11,
+      "paragraphs": 33,
+      "items": 54,
+      "removed_algorithm_sections": []
+    },
+    "119": {
+      "headings": 15,
+      "paragraphs": 36,
+      "items": 75,
+      "removed_algorithm_sections": []
+    },
+    "108": {
+      "headings": 14,
+      "paragraphs": 19,
+      "items": 82,
+      "removed_algorithm_sections": []
+    },
+    "99": {
+      "headings": 11,
+      "paragraphs": 15,
+      "items": 59,
+      "removed_algorithm_sections": []
+    },
+    "126": {
+      "headings": 14,
+      "paragraphs": 24,
+      "items": 68,
+      "removed_algorithm_sections": []
+    },
+    "149": {
+      "headings": 15,
+      "paragraphs": 17,
+      "items": 88,
+      "removed_algorithm_sections": []
+    },
+    "1": {
+      "headings": 8,
+      "paragraphs": 33,
+      "items": 5,
+      "removed_algorithm_sections": []
+    },
+    "23": {
+      "headings": 9,
+      "paragraphs": 28,
+      "items": 28,
+      "removed_algorithm_sections": []
+    },
+    "18": {
+      "headings": 7,
+      "paragraphs": 28,
+      "items": 17,
+      "removed_algorithm_sections": []
+    },
+    "49": {
+      "headings": 13,
+      "paragraphs": 34,
+      "items": 43,
+      "removed_algorithm_sections": []
+    },
+    "29": {
+      "headings": 3,
+      "paragraphs": 10,
+      "items": 0,
+      "removed_algorithm_sections": []
+    },
+    "110": {
+      "headings": 14,
+      "paragraphs": 7,
+      "items": 72,
+      "removed_algorithm_sections": []
+    },
+    "44": {
+      "headings": 9,
+      "paragraphs": 21,
+      "items": 36,
+      "removed_algorithm_sections": []
+    },
+    "81": {
+      "headings": 11,
+      "paragraphs": 18,
+      "items": 67,
+      "removed_algorithm_sections": []
+    },
+    "91": {
+      "headings": 12,
+      "paragraphs": 21,
+      "items": 55,
+      "removed_algorithm_sections": []
+    },
+    "145": {
+      "headings": 16,
+      "paragraphs": 23,
+      "items": 83,
+      "removed_algorithm_sections": []
+    },
+    "72": {
+      "headings": 11,
+      "paragraphs": 35,
+      "items": 53,
+      "removed_algorithm_sections": []
+    },
+    "137": {
+      "headings": 14,
+      "paragraphs": 14,
+      "items": 62,
+      "removed_algorithm_sections": []
+    },
+    "66": {
+      "headings": 9,
+      "paragraphs": 23,
+      "items": 46,
+      "removed_algorithm_sections": []
+    },
+    "131": {
+      "headings": 13,
+      "paragraphs": 11,
+      "items": 71,
+      "removed_algorithm_sections": []
+    },
+    "4": {
+      "headings": 8,
+      "paragraphs": 20,
+      "items": 24,
+      "removed_algorithm_sections": []
+    },
+    "69": {
+      "headings": 11,
+      "paragraphs": 35,
+      "items": 52,
+      "removed_algorithm_sections": []
+    },
+    "57": {
+      "headings": 15,
+      "paragraphs": 25,
+      "items": 62,
+      "removed_algorithm_sections": []
+    },
+    "117": {
+      "headings": 14,
+      "paragraphs": 12,
+      "items": 78,
+      "removed_algorithm_sections": []
+    },
+    "142": {
+      "headings": 12,
+      "paragraphs": 17,
+      "items": 63,
+      "removed_algorithm_sections": []
+    },
+    "34": {
+      "headings": 9,
+      "paragraphs": 22,
+      "items": 46,
+      "removed_algorithm_sections": []
+    },
+    "82": {
+      "headings": 10,
+      "paragraphs": 23,
+      "items": 64,
+      "removed_algorithm_sections": []
+    },
+    "38": {
+      "headings": 11,
+      "paragraphs": 33,
+      "items": 37,
+      "removed_algorithm_sections": []
+    },
+    "111": {
+      "headings": 13,
+      "paragraphs": 12,
+      "items": 64,
+      "removed_algorithm_sections": []
+    },
+    "47": {
+      "headings": 12,
+      "paragraphs": 22,
+      "items": 56,
+      "removed_algorithm_sections": []
+    },
+    "12": {
+      "headings": 11,
+      "paragraphs": 32,
+      "items": 11,
+      "removed_algorithm_sections": []
+    },
+    "77": {
+      "headings": 13,
+      "paragraphs": 30,
+      "items": 75,
+      "removed_algorithm_sections": []
+    },
+    "19": {
+      "headings": 10,
+      "paragraphs": 23,
+      "items": 38,
+      "removed_algorithm_sections": []
+    },
+    "6": {
+      "headings": 8,
+      "paragraphs": 18,
+      "items": 16,
+      "removed_algorithm_sections": []
+    },
+    "101": {
+      "headings": 15,
+      "paragraphs": 21,
+      "items": 78,
+      "removed_algorithm_sections": []
+    },
+    "104": {
+      "headings": 15,
+      "paragraphs": 22,
+      "items": 88,
+      "removed_algorithm_sections": []
+    },
+    "130": {
+      "headings": 14,
+      "paragraphs": 21,
+      "items": 81,
+      "removed_algorithm_sections": []
+    },
+    "65": {
+      "headings": 11,
+      "paragraphs": 34,
+      "items": 59,
+      "removed_algorithm_sections": []
+    },
+    "93": {
+      "headings": 12,
+      "paragraphs": 14,
+      "items": 60,
+      "removed_algorithm_sections": []
+    },
+    "85": {
+      "headings": 14,
+      "paragraphs": 25,
+      "items": 53,
+      "removed_algorithm_sections": []
+    },
+    "27": {
+      "headings": 10,
+      "paragraphs": 19,
+      "items": 29,
+      "removed_algorithm_sections": []
+    },
+    "42": {
+      "headings": 10,
+      "paragraphs": 23,
+      "items": 31,
+      "removed_algorithm_sections": []
+    },
+    "139": {
+      "headings": 13,
+      "paragraphs": 16,
+      "items": 67,
+      "removed_algorithm_sections": [
+        {
+          "heading": "Действия сотрудника полиции",
+          "blocks": 10,
+          "words": 102
+        }
+      ]
+    },
+    "134": {
+      "headings": 13,
+      "paragraphs": 20,
+      "items": 68,
+      "removed_algorithm_sections": []
+    },
+    "114": {
+      "headings": 15,
+      "paragraphs": 8,
+      "items": 83,
+      "removed_algorithm_sections": []
+    },
+    "55": {
+      "headings": 11,
+      "paragraphs": 16,
+      "items": 78,
+      "removed_algorithm_sections": []
+    },
+    "8": {
+      "headings": 6,
+      "paragraphs": 30,
+      "items": 10,
+      "removed_algorithm_sections": []
+    },
+    "121": {
+      "headings": 14,
+      "paragraphs": 29,
+      "items": 88,
+      "removed_algorithm_sections": []
+    },
+    "50": {
+      "headings": 9,
+      "paragraphs": 36,
+      "items": 24,
+      "removed_algorithm_sections": []
+    },
+    "71": {
+      "headings": 10,
+      "paragraphs": 19,
+      "items": 58,
+      "removed_algorithm_sections": []
+    },
+    "15": {
+      "headings": 9,
+      "paragraphs": 31,
+      "items": 17,
+      "removed_algorithm_sections": []
+    },
+    "105": {
+      "headings": 14,
+      "paragraphs": 17,
+      "items": 62,
+      "removed_algorithm_sections": []
+    },
+    "88": {
+      "headings": 14,
+      "paragraphs": 19,
+      "items": 63,
+      "removed_algorithm_sections": []
+    },
+    "75": {
+      "headings": 11,
+      "paragraphs": 28,
+      "items": 39,
+      "removed_algorithm_sections": []
+    },
+    "98": {
+      "headings": 12,
+      "paragraphs": 15,
+      "items": 78,
+      "removed_algorithm_sections": []
+    },
+    "35": {
+      "headings": 9,
+      "paragraphs": 18,
+      "items": 55,
+      "removed_algorithm_sections": []
+    },
+    "30": {
+      "headings": 12,
+      "paragraphs": 19,
+      "items": 67,
+      "removed_algorithm_sections": []
+    },
+    "61": {
+      "headings": 10,
+      "paragraphs": 33,
+      "items": 64,
+      "removed_algorithm_sections": []
+    },
+    "21": {
+      "headings": 10,
+      "paragraphs": 17,
+      "items": 44,
+      "removed_algorithm_sections": []
+    },
+    "2": {
+      "headings": 5,
+      "paragraphs": 28,
+      "items": 20,
+      "removed_algorithm_sections": []
+    },
+    "115": {
+      "headings": 13,
+      "paragraphs": 9,
+      "items": 72,
+      "removed_algorithm_sections": []
+    },
+    "129": {
+      "headings": 13,
+      "paragraphs": 18,
+      "items": 74,
+      "removed_algorithm_sections": []
+    },
+    "147": {
+      "headings": 14,
+      "paragraphs": 21,
+      "items": 83,
+      "removed_algorithm_sections": []
+    },
+    "95": {
+      "headings": 12,
+      "paragraphs": 10,
+      "items": 57,
+      "removed_algorithm_sections": []
+    },
+    "102": {
+      "headings": 14,
+      "paragraphs": 13,
+      "items": 75,
+      "removed_algorithm_sections": []
+    },
+    "86": {
+      "headings": 14,
+      "paragraphs": 17,
+      "items": 61,
+      "removed_algorithm_sections": []
+    },
+    "138": {
+      "headings": 12,
+      "paragraphs": 8,
+      "items": 68,
+      "removed_algorithm_sections": [
+        {
+          "heading": "Действия сотрудника полиции",
+          "blocks": 10,
+          "words": 129
+        }
+      ]
+    },
+    "51": {
+      "headings": 10,
+      "paragraphs": 31,
+      "items": 36,
+      "removed_algorithm_sections": []
+    },
+    "107": {
+      "headings": 14,
+      "paragraphs": 10,
+      "items": 74,
+      "removed_algorithm_sections": []
+    },
+    "37": {
+      "headings": 11,
+      "paragraphs": 28,
+      "items": 31,
+      "removed_algorithm_sections": []
+    },
+    "58": {
+      "headings": 12,
+      "paragraphs": 28,
+      "items": 47,
+      "removed_algorithm_sections": []
+    },
+    "31": {
+      "headings": 12,
+      "paragraphs": 22,
+      "items": 36,
+      "removed_algorithm_sections": []
+    },
+    "17": {
+      "headings": 7,
+      "paragraphs": 23,
+      "items": 17,
+      "removed_algorithm_sections": []
+    },
+    "10": {
+      "headings": 7,
+      "paragraphs": 25,
+      "items": 23,
+      "removed_algorithm_sections": []
+    },
+    "118": {
+      "headings": 14,
+      "paragraphs": 13,
+      "items": 71,
+      "removed_algorithm_sections": [
+        {
+          "heading": "Порядок действий сотрудника полиции",
+          "blocks": 9,
+          "words": 144
+        }
+      ]
+    },
+    "143": {
+      "headings": 12,
+      "paragraphs": 25,
+      "items": 78,
+      "removed_algorithm_sections": []
+    },
+    "122": {
+      "headings": 14,
+      "paragraphs": 8,
+      "items": 78,
+      "removed_algorithm_sections": []
+    },
+    "60": {
+      "headings": 13,
+      "paragraphs": 20,
+      "items": 64,
+      "removed_algorithm_sections": []
+    },
+    "89": {
+      "headings": 15,
+      "paragraphs": 20,
+      "items": 60,
+      "removed_algorithm_sections": []
+    },
+    "70": {
+      "headings": 9,
+      "paragraphs": 27,
+      "items": 52,
+      "removed_algorithm_sections": []
+    },
+    "148": {
+      "headings": 15,
+      "paragraphs": 28,
+      "items": 85,
+      "removed_algorithm_sections": []
+    },
+    "76": {
+      "headings": 11,
+      "paragraphs": 35,
+      "items": 59,
+      "removed_algorithm_sections": []
+    },
+    "22": {
+      "headings": 11,
+      "paragraphs": 21,
+      "items": 41,
+      "removed_algorithm_sections": []
+    },
+    "103": {
+      "headings": 16,
+      "paragraphs": 12,
+      "items": 67,
+      "removed_algorithm_sections": []
+    },
+    "43": {
+      "headings": 9,
+      "paragraphs": 33,
+      "items": 43,
+      "removed_algorithm_sections": []
+    },
+    "52": {
+      "headings": 9,
+      "paragraphs": 34,
+      "items": 53,
+      "removed_algorithm_sections": []
+    },
+    "32": {
+      "headings": 13,
+      "paragraphs": 19,
+      "items": 49,
+      "removed_algorithm_sections": []
+    },
+    "14": {
+      "headings": 12,
+      "paragraphs": 22,
+      "items": 21,
+      "removed_algorithm_sections": []
+    },
+    "92": {
+      "headings": 11,
+      "paragraphs": 11,
+      "items": 48,
+      "removed_algorithm_sections": [
+        {
+          "heading": "Порядок действий сотрудника полиции при выявлении правонарушения подростка (обобщение)",
+          "blocks": 5,
+          "words": 98
+        }
+      ]
+    },
+    "73": {
+      "headings": 10,
+      "paragraphs": 29,
+      "items": 38,
+      "removed_algorithm_sections": []
+    },
+    "141": {
+      "headings": 14,
+      "paragraphs": 9,
+      "items": 84,
+      "removed_algorithm_sections": []
+    },
+    "90": {
+      "headings": 15,
+      "paragraphs": 10,
+      "items": 60,
+      "removed_algorithm_sections": []
+    },
+    "112": {
+      "headings": 16,
+      "paragraphs": 9,
+      "items": 70,
+      "removed_algorithm_sections": []
+    },
+    "13": {
+      "headings": 8,
+      "paragraphs": 24,
+      "items": 18,
+      "removed_algorithm_sections": []
+    },
+    "124": {
+      "headings": 14,
+      "paragraphs": 12,
+      "items": 87,
+      "removed_algorithm_sections": []
+    },
+    "56": {
+      "headings": 3,
+      "paragraphs": 12,
+      "items": 0,
+      "removed_algorithm_sections": []
+    },
+    "64": {
+      "headings": 10,
+      "paragraphs": 32,
+      "items": 55,
+      "removed_algorithm_sections": []
+    },
+    "120": {
+      "headings": 15,
+      "paragraphs": 24,
+      "items": 77,
+      "removed_algorithm_sections": []
+    },
+    "36": {
+      "headings": 11,
+      "paragraphs": 22,
+      "items": 38,
+      "removed_algorithm_sections": []
+    },
+    "106": {
+      "headings": 14,
+      "paragraphs": 14,
+      "items": 70,
+      "removed_algorithm_sections": []
+    },
+    "5": {
+      "headings": 4,
+      "paragraphs": 9,
+      "items": 0,
+      "removed_algorithm_sections": []
+    },
+    "33": {
+      "headings": 10,
+      "paragraphs": 23,
+      "items": 45,
+      "removed_algorithm_sections": []
+    },
+    "97": {
+      "headings": 11,
+      "paragraphs": 10,
+      "items": 60,
+      "removed_algorithm_sections": []
+    },
+    "45": {
+      "headings": 12,
+      "paragraphs": 37,
+      "items": 47,
+      "removed_algorithm_sections": []
+    },
+    "83": {
+      "headings": 12,
+      "paragraphs": 15,
+      "items": 53,
+      "removed_algorithm_sections": []
+    }
+  },
+  "removed_algorithm_sections": [
+    {
+      "question": 24,
+      "heading": "Последовательность мер на практической ситуации",
+      "blocks": 7,
+      "words": 101
+    },
+    {
+      "question": 140,
+      "heading": "Действия сотрудника полиции",
+      "blocks": 11,
+      "words": 169
+    },
+    {
+      "question": 25,
+      "heading": "Алгоритм определения вида меры",
+      "blocks": 4,
+      "words": 51
+    },
+    {
+      "question": 139,
+      "heading": "Действия сотрудника полиции",
+      "blocks": 10,
+      "words": 102
+    },
+    {
+      "question": 138,
+      "heading": "Действия сотрудника полиции",
+      "blocks": 10,
+      "words": 129
+    },
+    {
+      "question": 118,
+      "heading": "Порядок действий сотрудника полиции",
+      "blocks": 9,
+      "words": 144
+    },
+    {
+      "question": 92,
+      "heading": "Порядок действий сотрудника полиции при выявлении правонарушения подростка (обобщение)",
+      "blocks": 5,
+      "words": 98
+    }
+  ]
+}

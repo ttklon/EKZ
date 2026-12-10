@@ -1,0 +1,81 @@
+{
+  "status": "PASS",
+  "errors": [],
+  "criterion": "полнота юридического содержания; ограничение 25 часов не применяется",
+  "questions": 149,
+  "source_answers": 149,
+  "source_sections": 1706,
+  "final_sections": 1699,
+  "source_full_words_without_question_headings": 259283,
+  "retained_source_words_without_question_headings": 258458,
+  "removed_algorithm_words": 794,
+  "removed_algorithm_sections": [
+    {
+      "question": 24,
+      "heading": "Последовательность мер на практической ситуации",
+      "blocks": 7,
+      "words": 101
+    },
+    {
+      "question": 140,
+      "heading": "Действия сотрудника полиции",
+      "blocks": 11,
+      "words": 169
+    },
+    {
+      "question": 25,
+      "heading": "Алгоритм определения вида меры",
+      "blocks": 4,
+      "words": 51
+    },
+    {
+      "question": 139,
+      "heading": "Действия сотрудника полиции",
+      "blocks": 10,
+      "words": 102
+    },
+    {
+      "question": 138,
+      "heading": "Действия сотрудника полиции",
+      "blocks": 10,
+      "words": 129
+    },
+    {
+      "question": 118,
+      "heading": "Порядок действий сотрудника полиции",
+      "blocks": 9,
+      "words": 144
+    },
+    {
+      "question": 92,
+      "heading": "Порядок действий сотрудника полиции при выявлении правонарушения подростка (обобщение)",
+      "blocks": 5,
+      "words": 98
+    }
+  ],
+  "reading": {
+    "words": 262178,
+    "answer_words": 260157,
+    "question_heading_words": 2021,
+    "words_per_minute": 100,
+    "minutes": 2621.78,
+    "hours": 43.696333333333335,
+    "duration": "43 ч 41 мин 47 с",
+    "scope": "заголовки 149 вопросов, полные ответы, подзаголовки и их нумерация; без содержания и колонтитулов",
+    "token_rule": "числа считаются словами, дефисные слова — одним словом; Markdown-разметка не учитывается"
+  },
+  "docx": {
+    "path": "Административная деятельность полиции/3. Новые ответы/Административная деятельность полиции. Ответы на вопросы 1–149.docx",
+    "bytes": 1127304,
+    "sha256": "19a86297ef24fd86b95b816f04d68e18a99210be9baec5fe725c6f25a46b80b1",
+    "paragraphs": 14502,
+    "questions": 149,
+    "toc_links": 149,
+    "bookmarks": 149,
+    "source_sections": 0
+  },
+  "shuffle": {
+    "blocks": 27,
+    "adjacent_same_block": 0
+  }
+}
